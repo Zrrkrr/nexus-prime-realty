@@ -72,8 +72,15 @@
   .tabs input{display:none}
   .tabs label{padding:10px 22px;border:1px solid var(--line);cursor:pointer;font-size:.85rem;font-weight:500}
   .tabs{flex-wrap:wrap}
-  #all:checked~.head label[for=all],#shr:checked~.head label[for=shr],#sop:checked~.head label[for=sop],#int:checked~.head label[for=int]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  #shr:checked~.gallery figure:not(.shr),#sop:checked~.gallery figure:not(.sop),#int:checked~.gallery figure:not(.int){display:none}
+  #all:checked~.head label[for=all],#pan:checked~.head label[for=pan],#rgn:checked~.head label[for=rgn],#shr:checked~.head label[for=shr],#sop:checked~.head label[for=sop],#int:checked~.head label[for=int]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  /* "All" shows a preview of each project; a project tab shows only that project, with every photo */
+  #all:checked~.gallery .more,#all:checked~.gallery .int{display:none}
+  #pan:checked~.gallery figure:not(.pan),#rgn:checked~.gallery figure:not(.rgn),#shr:checked~.gallery figure:not(.shr),#sop:checked~.gallery figure:not(.sop),#int:checked~.gallery figure:not(.int){display:none}
+  #pan:checked~.projects-info div:not(.pan),#rgn:checked~.projects-info div:not(.rgn),#shr:checked~.projects-info div:not(.shr),#sop:checked~.projects-info div:not(.sop),#int:checked~.projects-info{display:none}
+  #all:not(:checked)~.gallery-hint{display:none}
+  .gallery-hint{margin-top:20px;color:var(--muted);font-size:.9rem;text-align:center}
+  .gallery figure.wide{grid-column:span 2}
+  .projects-info em{font-family:Manrope,sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-left:8px}
   .projects-info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:-24px 0 32px}
   .projects-info div{border-left:2px solid var(--sand);padding:4px 0 4px 16px}
   .projects-info b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:1.2rem}
@@ -138,8 +145,12 @@
     .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 4px;scrollbar-width:none}
     .gallery::-webkit-scrollbar{display:none}
     .gallery figure{flex:0 0 84%;height:440px;scroll-snap-align:center}
-    .tabs{gap:6px}
-    .tabs label{padding:12px 13px}
+    .tabs{gap:6px;flex-wrap:nowrap;overflow-x:auto;margin:0 -24px;padding:0 24px;scrollbar-width:none}
+    .tabs::-webkit-scrollbar{display:none}
+    .projects-info{gap:12px}
+    #all:checked~.projects-info{display:none}
+    .projects-info span{font-size:.85rem}
+    .tabs label{padding:12px 16px;flex:none;white-space:nowrap}
     /* sticky call / WhatsApp bar */
     body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
     .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,21,48,.96);backdrop-filter:blur(8px)}
@@ -214,44 +225,62 @@
 <section id="projects">
   <div class="wrap">
     <input type="radio" name="f" id="all" class="filters" checked>
+    <input type="radio" name="f" id="pan" class="filters">
+    <input type="radio" name="f" id="rgn" class="filters">
     <input type="radio" name="f" id="shr" class="filters">
     <input type="radio" name="f" id="sop" class="filters">
     <input type="radio" name="f" id="int" class="filters">
     <div class="head">
-      <div><p class="eyebrow">Ongoing projects</p><h2>Our projects.</h2></div>
+      <div><p class="eyebrow">Commercial &amp; residential</p><h2>Our projects.</h2></div>
       <div class="tabs">
         <label for="all">All</label>
+        <label for="pan">Pantheon</label>
+        <label for="rgn">Raghunandan</label>
         <label for="shr">Shreeji</label>
         <label for="sop">Sopan</label>
         <label for="int">Interiors</label>
       </div>
     </div>
     <div class="projects-info">
-      <div><b>Shreeji Excelencia</b><span>High-rise residential tower with a landscaped podium and grand entrance plaza.</span></div>
-      <div><b>Sopan Elegance</b><span>Premium 3 BHK residences with a clubhouse, pool and kids' play area.</span></div>
+      <div class="pan"><b>Pantheon <em>Bhuj, Kutch</em></b><span>2.5-acre commercial landmark: road-facing retail on G+2, premium offices from 400 to 1,250 sq. ft, and basement parking.</span></div>
+      <div class="rgn"><b>Raghunandan NX <em>Mundra</em></b><span>1.5-acre commercial hub: road-facing retail on G+2 and offices from 400 to 800 sq. ft, with EV charging.</span></div>
+      <div class="shr"><b>Shreeji Excelencia</b><span>High-rise residential tower with a landscaped podium and grand entrance plaza.</span></div>
+      <div class="sop"><b>Sopan Elegance</b><span>Premium 3 BHK residences with a clubhouse, pool and kids' play area.</span></div>
     </div>
     <div class="gallery">
+      <figure class="pan wide"><a href="images/projects/pantheon-1.webp" target="_blank"><img loading="lazy" src="images/projects/pantheon-1.webp" alt="Pantheon: street elevation"></a><figcaption><small>Street elevation</small><b>Pantheon</b></figcaption></figure>
+      <figure class="pan"><a href="images/projects/pantheon-2.webp" target="_blank"><img loading="lazy" src="images/projects/pantheon-2.webp" alt="Pantheon: night facade"></a><figcaption><small>Night facade</small><b>Pantheon</b></figcaption></figure>
+      <figure class="pan"><a href="images/projects/pantheon-3.webp" target="_blank"><img loading="lazy" src="images/projects/pantheon-3.webp" alt="Pantheon: main entrance"></a><figcaption><small>Main entrance</small><b>Pantheon</b></figcaption></figure>
+      <figure class="pan more"><a href="images/projects/pantheon-4.webp" target="_blank"><img loading="lazy" src="images/projects/pantheon-4.webp" alt="Pantheon: glass-roofed atrium"></a><figcaption><small>Glass-roofed atrium</small><b>Pantheon</b></figcaption></figure>
+      <figure class="pan more"><a href="images/projects/pantheon-5.webp" target="_blank"><img loading="lazy" src="images/projects/pantheon-5.webp" alt="Pantheon: office floors"></a><figcaption><small>Office floors</small><b>Pantheon</b></figcaption></figure>
+      <figure class="rgn wide"><a href="images/projects/raghunandan-1.webp" target="_blank"><img loading="lazy" src="images/projects/raghunandan-1.webp" alt="Raghunandan NX: night elevation"></a><figcaption><small>Night elevation</small><b>Raghunandan NX</b></figcaption></figure>
+      <figure class="rgn"><a href="images/projects/raghunandan-2.webp" target="_blank"><img loading="lazy" src="images/projects/raghunandan-2.webp" alt="Raghunandan NX: corner facade"></a><figcaption><small>Corner facade</small><b>Raghunandan NX</b></figcaption></figure>
+      <figure class="rgn"><a href="images/projects/raghunandan-3.webp" target="_blank"><img loading="lazy" src="images/projects/raghunandan-3.webp" alt="Raghunandan NX: aerial view"></a><figcaption><small>Aerial view</small><b>Raghunandan NX</b></figcaption></figure>
+      <figure class="rgn more"><a href="images/projects/raghunandan-4.webp" target="_blank"><img loading="lazy" src="images/projects/raghunandan-4.webp" alt="Raghunandan NX: retail frontage"></a><figcaption><small>Retail frontage</small><b>Raghunandan NX</b></figcaption></figure>
+      <figure class="rgn more"><a href="images/projects/raghunandan-5.webp" target="_blank"><img loading="lazy" src="images/projects/raghunandan-5.webp" alt="Raghunandan NX: office with port view"></a><figcaption><small>Office with port view</small><b>Raghunandan NX</b></figcaption></figure>
+      <figure class="rgn more"><a href="images/projects/raghunandan-6.webp" target="_blank"><img loading="lazy" src="images/projects/raghunandan-6.webp" alt="Raghunandan NX: office corridor"></a><figcaption><small>Office corridor</small><b>Raghunandan NX</b></figcaption></figure>
       <figure class="shr"><a href="images/projects/shreeji-1.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-1.webp" alt="Shreeji Excelencia: night view"></a><figcaption><small>Night view</small><b>Shreeji Excelencia</b></figcaption></figure>
       <figure class="shr"><a href="images/projects/shreeji-2.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-2.webp" alt="Shreeji Excelencia: landscaped podium"></a><figcaption><small>Landscaped podium</small><b>Shreeji Excelencia</b></figcaption></figure>
       <figure class="shr"><a href="images/projects/shreeji-3.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-3.webp" alt="Shreeji Excelencia: tower elevation"></a><figcaption><small>Tower elevation</small><b>Shreeji Excelencia</b></figcaption></figure>
       <figure class="shr"><a href="images/projects/shreeji-4.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-4.webp" alt="Shreeji Excelencia: entrance plaza"></a><figcaption><small>Entrance plaza</small><b>Shreeji Excelencia</b></figcaption></figure>
-      <figure class="shr"><a href="images/projects/shreeji-5.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-5.webp" alt="Shreeji Excelencia: twin towers"></a><figcaption><small>Twin towers</small><b>Shreeji Excelencia</b></figcaption></figure>
-      <figure class="shr"><a href="images/projects/shreeji-6.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-6.webp" alt="Shreeji Excelencia: festive lighting"></a><figcaption><small>Festive lighting</small><b>Shreeji Excelencia</b></figcaption></figure>
-      <figure class="shr"><a href="images/projects/shreeji-7.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-7.webp" alt="Shreeji Excelencia: aerial view"></a><figcaption><small>Aerial view</small><b>Shreeji Excelencia</b></figcaption></figure>
-      <figure class="shr"><a href="images/projects/shreeji-8.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-8.webp" alt="Shreeji Excelencia: construction progress"></a><figcaption><small>Construction progress</small><b>Shreeji Excelencia</b></figcaption></figure>
+      <figure class="shr more"><a href="images/projects/shreeji-5.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-5.webp" alt="Shreeji Excelencia: twin towers"></a><figcaption><small>Twin towers</small><b>Shreeji Excelencia</b></figcaption></figure>
+      <figure class="shr more"><a href="images/projects/shreeji-6.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-6.webp" alt="Shreeji Excelencia: festive lighting"></a><figcaption><small>Festive lighting</small><b>Shreeji Excelencia</b></figcaption></figure>
+      <figure class="shr more"><a href="images/projects/shreeji-7.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-7.webp" alt="Shreeji Excelencia: aerial view"></a><figcaption><small>Aerial view</small><b>Shreeji Excelencia</b></figcaption></figure>
+      <figure class="shr more"><a href="images/projects/shreeji-8.webp" target="_blank"><img loading="lazy" src="images/projects/shreeji-8.webp" alt="Shreeji Excelencia: construction progress"></a><figcaption><small>Construction progress</small><b>Shreeji Excelencia</b></figcaption></figure>
       <figure class="sop"><a href="images/projects/sopan-1.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-1.webp" alt="Sopan Elegance: evening elevation"></a><figcaption><small>Evening elevation</small><b>Sopan Elegance</b></figcaption></figure>
       <figure class="sop"><a href="images/projects/sopan-2.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-2.webp" alt="Sopan Elegance: street elevation"></a><figcaption><small>Street elevation</small><b>Sopan Elegance</b></figcaption></figure>
       <figure class="sop"><a href="images/projects/sopan-3.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-3.webp" alt="Sopan Elegance: entrance & parking"></a><figcaption><small>Entrance & parking</small><b>Sopan Elegance</b></figcaption></figure>
       <figure class="sop"><a href="images/projects/sopan-4.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-4.webp" alt="Sopan Elegance: clubhouse & pool"></a><figcaption><small>Clubhouse & pool</small><b>Sopan Elegance</b></figcaption></figure>
-      <figure class="sop"><a href="images/projects/sopan-5.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-5.webp" alt="Sopan Elegance: kids' play area"></a><figcaption><small>Kids' play area</small><b>Sopan Elegance</b></figcaption></figure>
-      <figure class="sop"><a href="images/projects/sopan-6.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-6.webp" alt="Sopan Elegance: central courtyard"></a><figcaption><small>Central courtyard</small><b>Sopan Elegance</b></figcaption></figure>
-      <figure class="sop"><a href="images/projects/sopan-7.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-7.webp" alt="Sopan Elegance: main entrance"></a><figcaption><small>Main entrance</small><b>Sopan Elegance</b></figcaption></figure>
-      <figure class="sop"><a href="images/projects/sopan-8.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-8.webp" alt="Sopan Elegance: construction progress"></a><figcaption><small>Construction progress</small><b>Sopan Elegance</b></figcaption></figure>
+      <figure class="sop more"><a href="images/projects/sopan-5.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-5.webp" alt="Sopan Elegance: kids' play area"></a><figcaption><small>Kids' play area</small><b>Sopan Elegance</b></figcaption></figure>
+      <figure class="sop more"><a href="images/projects/sopan-6.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-6.webp" alt="Sopan Elegance: central courtyard"></a><figcaption><small>Central courtyard</small><b>Sopan Elegance</b></figcaption></figure>
+      <figure class="sop more"><a href="images/projects/sopan-7.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-7.webp" alt="Sopan Elegance: main entrance"></a><figcaption><small>Main entrance</small><b>Sopan Elegance</b></figcaption></figure>
+      <figure class="sop more"><a href="images/projects/sopan-8.webp" target="_blank"><img loading="lazy" src="images/projects/sopan-8.webp" alt="Sopan Elegance: construction progress"></a><figcaption><small>Construction progress</small><b>Sopan Elegance</b></figcaption></figure>
       <!-- ponytail: stock interior photos until real interior shots arrive -->
-      <figure class="int"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=70&auto=format" alt="Bright open-plan living room"><figcaption><small>Interior</small><b>Living room</b></figcaption></figure>
-      <figure class="int"><img loading="lazy" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=70&auto=format" alt="Living room with sofa and warm lighting"><figcaption><small>Interior</small><b>Lounge</b></figcaption></figure>
-      <figure class="int"><img loading="lazy" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=70&auto=format" alt="Cozy living space with plants"><figcaption><small>Interior</small><b>Family room</b></figcaption></figure>
+      <figure class="int more"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=70&auto=format" alt="Bright open-plan living room"><figcaption><small>Interior</small><b>Living room</b></figcaption></figure>
+      <figure class="int more"><img loading="lazy" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=70&auto=format" alt="Living room with sofa and warm lighting"><figcaption><small>Interior</small><b>Lounge</b></figcaption></figure>
+      <figure class="int more"><img loading="lazy" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=70&auto=format" alt="Cozy living space with plants"><figcaption><small>Interior</small><b>Family room</b></figcaption></figure>
     </div>
+    <p class="gallery-hint">Tap a project above to see all its photos.</p>
   </div>
 </section>
 
