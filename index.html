@@ -78,6 +78,18 @@
   #pan:checked~.gallery figure:not(.pan),#rgn:checked~.gallery figure:not(.rgn),#shr:checked~.gallery figure:not(.shr),#sop:checked~.gallery figure:not(.sop),#int:checked~.gallery figure:not(.int){display:none}
   #pan:checked~.projects-info div:not(.pan),#rgn:checked~.projects-info div:not(.rgn),#shr:checked~.projects-info div:not(.shr),#sop:checked~.projects-info div:not(.sop),#int:checked~.projects-info{display:none}
   #all:not(:checked)~.gallery-hint{display:none}
+  .plans{display:none;margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
+  #pan:checked~.plans.pan,#rgn:checked~.plans.rgn{display:block}
+  .plans h3{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px}
+  .plans h4{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px}
+  .plans p{color:var(--muted);max-width:60ch;margin-bottom:24px}
+  .plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+  .plan-grid a{display:block;background:#fff;border:1px solid var(--line);padding:12px;text-decoration:none;transition:border-color .2s}
+  .plan-grid a:hover{border-color:var(--sand)}
+  .plan-grid img{height:170px;object-fit:contain}
+  .plan-grid.charts img{height:260px}
+  .plan-grid span{display:block;margin-top:10px;font-size:.85rem;font-weight:700}
+  .plans .btn{margin-top:28px}
   .gallery-hint{margin-top:20px;color:var(--muted);font-size:.9rem;text-align:center}
   .gallery figure.wide{grid-column:span 2}
   .projects-info em{font-family:Manrope,sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-left:8px}
@@ -150,6 +162,10 @@
     .projects-info{gap:12px}
     #all:checked~.projects-info{display:none}
     .projects-info span{font-size:.85rem}
+    .plan-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .plan-grid a{padding:8px}
+    .plan-grid img{height:120px}
+    .plan-grid.charts img{height:200px}
     .tabs label{padding:12px 16px;flex:none;white-space:nowrap}
     /* sticky call / WhatsApp bar */
     body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
@@ -280,7 +296,33 @@
       <figure class="int more"><img loading="lazy" src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=70&auto=format" alt="Living room with sofa and warm lighting"><figcaption><small>Interior</small><b>Lounge</b></figcaption></figure>
       <figure class="int more"><img loading="lazy" src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=70&auto=format" alt="Cozy living space with plants"><figcaption><small>Interior</small><b>Family room</b></figcaption></figure>
     </div>
-    <p class="gallery-hint">Tap a project above to see all its photos.</p>
+    <p class="gallery-hint">Tap a project above to see all its photos and floor plans.</p>
+    <div class="plans pan">
+      <h3>Floor plans &amp; unit sizes</h3>
+      <p>Premium offices from 400 to 1,250 sq. ft, plus road-facing retail on the ground floor. Exact sizes of every unit are in the area charts below. Tap a plan or chart to open it full size.</p>
+      <div class="plan-grid">
+        <a href="images/plans/pantheon-basement.webp" target="_blank"><img loading="lazy" src="images/plans/pantheon-basement-thumb.webp" alt="Basement"><span>Basement</span></a>
+        <a href="images/plans/pantheon-ground.webp" target="_blank"><img loading="lazy" src="images/plans/pantheon-ground-thumb.webp" alt="Ground floor"><span>Ground floor</span></a>
+        <a href="images/plans/pantheon-first.webp" target="_blank"><img loading="lazy" src="images/plans/pantheon-first-thumb.webp" alt="First floor"><span>First floor</span></a>
+        <a href="images/plans/pantheon-second.webp" target="_blank"><img loading="lazy" src="images/plans/pantheon-second-thumb.webp" alt="Second floor"><span>Second floor</span></a>
+      </div>
+      <h4>Area charts (carpet, built-up &amp; super built-up)</h4>
+      <div class="plan-grid charts">
+        <a href="images/plans/pantheon-area-ground.webp" target="_blank"><img loading="lazy" src="images/plans/pantheon-area-ground-thumb.webp" alt="Ground floor units"><span>Ground floor units</span></a>
+        <a href="images/plans/pantheon-area-first.webp" target="_blank"><img loading="lazy" src="images/plans/pantheon-area-first-thumb.webp" alt="First floor units"><span>First floor units</span></a>
+        <a href="images/plans/pantheon-area-second.webp" target="_blank"><img loading="lazy" src="images/plans/pantheon-area-second-thumb.webp" alt="Second floor units"><span>Second floor units</span></a>
+      </div>
+      <a class="btn" href="docs/pantheon-floor-plans.pdf" download>Download plans &amp; area chart (PDF, 2.2 MB)</a>
+    </div>
+    <div class="plans rgn">
+      <h3>Floor plans &amp; unit sizes</h3>
+      <p>Offices from 400 to 800 sq. ft, with road-facing retail on the ground floor. Tap a plan to open it full size. For the detailed area chart, call or WhatsApp us.</p>
+      <div class="plan-grid">
+        <a href="images/plans/raghunandan-ground.webp" target="_blank"><img loading="lazy" src="images/plans/raghunandan-ground-thumb.webp" alt="Ground floor"><span>Ground floor</span></a>
+        <a href="images/plans/raghunandan-first.webp" target="_blank"><img loading="lazy" src="images/plans/raghunandan-first-thumb.webp" alt="First floor"><span>First floor</span></a>
+        <a href="images/plans/raghunandan-second.webp" target="_blank"><img loading="lazy" src="images/plans/raghunandan-second-thumb.webp" alt="Second floor"><span>Second floor</span></a>
+      </div>
+    </div>
   </div>
 </section>
 
