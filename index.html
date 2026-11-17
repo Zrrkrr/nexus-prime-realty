@@ -121,10 +121,24 @@
     .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
     .gallery figure.wide{grid-column:span 2}
   }
+  .contact dd a{display:inline-block;padding:8px 0}
+  .mbar{display:none}
   @media (max-width:520px){
-    .gallery{grid-template-columns:1fr}
-    .gallery figure.tall{grid-row:span 1}
-    .gallery figure.wide{grid-column:span 1}
+    section{padding:64px 0}
+    .head{margin-bottom:32px;gap:20px}
+    .hero{min-height:100svh;padding-bottom:110px}
+    .svc{padding:26px 24px}
+    .svc h3{font-size:1.35rem;margin:8px 0 6px}
+    /* gallery becomes a swipeable row; next card peeks in to hint at swiping */
+    .gallery{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:0 24px 4px;scrollbar-width:none}
+    .gallery::-webkit-scrollbar{display:none}
+    .gallery figure{flex:0 0 84%;height:440px;scroll-snap-align:center}
+    .tabs label{padding:12px 18px}
+    /* sticky call / WhatsApp bar */
+    body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,21,48,.96);backdrop-filter:blur(8px)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--paper);border:1px solid #2c3a66}
+    .mbar a.wa{background:var(--sand);color:var(--ink);border:0}
   }
 </style>
 </head>
@@ -268,6 +282,12 @@
     <span>Residential · Commercial · Interiors</span>
   </div>
 </footer>
+
+<!-- phone-only quick contact; same placeholder number as the contact section -->
+<div class="mbar">
+  <a href="tel:+919800000000">Call us</a>
+  <a class="wa" href="https://wa.me/919800000000">WhatsApp</a>
+</div>
 
 </body>
 </html>
