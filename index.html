@@ -10,60 +10,148 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#0c1530;--paper:#f6f3ec;--sand:#c9a14a;--muted:#6d675d;--line:#ddd5c7}
+  :root{ /* dark gold luxury */
+    --ink:#0b0d12;--ink-rgb:11 13 18;--ink-2:#161a23;--ink-line:#2a2f3a;
+    --on-ink:#f4efe6;--on-ink-soft:#d8d2c7;--on-ink-muted:#a39d92;--stone:#f4efe6;
+    --paper:#0f1218;--paper-2:#151922;--card:#f4efe6;--on-card:#1a1712;--text:#efe9df;--muted:#a8a296;--line:#272c37;
+    --accent:#d4a64a;--accent-rgb:212 166 74;--on-accent:#15110a;--glow:#efcf8a;--glow-rgb:239 207 138;
+    --serif:'Cormorant Garamond',Georgia,serif}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+  body{font-family:Archivo,system-ui,sans-serif;background:var(--paper);color:var(--text);line-height:1.6}
   img{display:block;width:100%;height:100%;object-fit:cover}
   a{color:inherit}
-  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;line-height:1.1}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.04}
   .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--sand);font-weight:700}
+  .eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700}
   section{padding:110px 0}
 
   /* nav */
-  nav{position:absolute;inset:0 0 auto;z-index:2;color:#fff}
+  nav{position:absolute;inset:0 0 auto;z-index:2;color:var(--on-ink)}
   nav .wrap{display:flex;justify-content:space-between;align-items:center;height:84px}
-  .logo{display:flex;align-items:center;gap:12px;font-family:Fraunces,serif;font-size:1.3rem;text-decoration:none;letter-spacing:.02em}
-  .logo img{width:68px;height:68px;border-radius:50%;box-shadow:0 0 0 1px rgba(201,161,74,.6)}
-  .logo span{color:var(--sand)}
+  .logo{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-size:1.3rem;text-decoration:none;letter-spacing:.02em}
+  .logo img{width:68px;height:68px;border-radius:50%;box-shadow:0 0 0 1px rgb(var(--accent-rgb) / .6)}
+  .logo span{color:var(--accent)}
   nav ul{display:flex;gap:32px;list-style:none;font-size:.9rem}
   nav ul a{text-decoration:none;opacity:.85}
   nav ul a:hover{opacity:1}
 
-  /* hero */
-  .hero{position:relative;isolation:isolate;min-height:100vh;display:flex;align-items:flex-end;color:#fff;padding:0 0 90px}
-  .hero>img{position:absolute;inset:0;z-index:-2}
-  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.2) 70%),linear-gradient(180deg,rgba(0,0,0,.4),transparent 30%)}
-  .hero h1{font-size:clamp(2.8rem,7vw,6rem);max-width:14ch;margin:16px 0 24px}
-  .hero h1 em{color:var(--sand);font-style:italic}
-  .hero p{max-width:46ch;font-size:1.1rem;opacity:.9}
-  .btn{display:inline-block;margin-top:36px;padding:16px 32px;background:var(--sand);color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;letter-spacing:.05em;transition:transform .2s}
-  .btn:hover{transform:translateY(-2px)}
+  /* hero: a skyline of the four projects; tap a tower to switch the render */
+  .spot{position:relative;display:grid;grid-template-columns:minmax(440px,44%) 1fr;min-height:100vh;min-height:100svh;background:var(--ink);color:var(--on-ink);overflow:hidden}
+  .spot-media{position:relative;order:2;min-height:100%}
+  .spot-media img{position:absolute;inset:0;opacity:0;transition:opacity .7s ease,transform 1.2s ease;transform:scale(1.04)}
+  .spot-media img.on{opacity:1;transform:none}
+  .spot-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink),rgb(var(--ink-rgb) / 0) 30%,rgb(var(--ink-rgb) / 0) 72%,rgb(var(--ink-rgb) / .7))}
+  .tower-sign{position:absolute;right:-.06em;top:50%;z-index:1;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font:600 clamp(5rem,13vh,9rem)/.8 var(--serif);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgb(var(--glow-rgb) / .75);letter-spacing:.02em;pointer-events:none;white-space:nowrap}
+  .spot-copy{position:relative;z-index:1;display:flex;flex-direction:column;padding:88px 56px 56px}
+  .spot h2{font:500 clamp(2.8rem,5vw,4.8rem)/1 var(--serif);color:var(--stone);max-width:9ch}
+  .now{margin-top:auto;padding-top:40px}
+  .now-name{font:600 1.9rem/1.1 var(--serif);color:var(--glow)}
+  .now-place{margin-top:4px;color:var(--on-ink-muted);font-size:.95rem}
+  .now-desc{margin-top:10px;max-width:36ch;color:var(--on-ink-soft)}
+  .now .btn{margin-top:20px}
+  .sky{display:flex;align-items:flex-end;gap:8px;height:150px;margin-top:36px}
+  .sky button{position:relative;flex:1;height:var(--h);padding:0;border:0;background:var(--ink-2);cursor:pointer;overflow:hidden;font:inherit;color:inherit;animation:rise .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+  .sky button:nth-child(2){animation-delay:.12s}.sky button:nth-child(3){animation-delay:.24s}.sky button:nth-child(4){animation-delay:.36s}
+  .sky img{opacity:.45;transition:opacity .3s}
+  .sky button.on img,.sky button:hover img{opacity:1}
+  .sky button::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px transparent;transition:box-shadow .3s}
+  .sky button.on::after{box-shadow:inset 0 0 0 2px var(--accent)}
+  .sky span{position:absolute;left:0;right:0;bottom:0;padding:18px 2px 6px;font-size:.75rem;font-weight:700;font-stretch:75%;text-align:center;background:linear-gradient(transparent,rgb(var(--ink-rgb) / .9))}
+  .sky button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+  @keyframes rise{from{transform:scaleY(0)}to{transform:none}}
+  .btn{display:inline-block;margin-top:36px;padding:16px 28px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:.92rem;transition:background .2s}
+  .btn:hover{background:var(--glow)}
+  .btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* first screen: headline + interactive 3D tower */
+  .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:32px;min-height:100vh;min-height:100svh;padding:110px 56px 40px;background:var(--ink);color:var(--on-ink);overflow:hidden}
+  .hero h1{font:500 clamp(3.4rem,6vw,6.2rem)/.98 var(--serif);max-width:11ch}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero .lead{margin-top:22px;max-width:40ch;font-size:1.1rem;color:var(--on-ink-soft);animation:up .9s .25s both}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;animation:up .9s .4s both}
+  .cta .btn{margin:0}
+  .btn.ghost{background:transparent;color:var(--on-ink);box-shadow:inset 0 0 0 1px var(--ink-line)}
+  .btn.ghost:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--accent)}
+  .stage{position:relative;height:min(78vh,720px);min-height:420px}
+  .poster{position:absolute;inset:0;opacity:.5}
+  .stage.ready .poster{display:none}
+  #tower{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+  #tower:active{cursor:grabbing}
+  .modes{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;gap:4px;padding:4px;border:1px solid var(--ink-line);border-radius:999px;background:rgb(var(--ink-rgb) / .85)}
+  .modes button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--on-ink-soft);font:600 .85rem Archivo,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+  .modes button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+  .modes button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+  .stage:not(.ready) .modes,.stage:not(.ready) .hint{display:none}
+  .hint{position:absolute;top:6px;right:8px;font-size:.8rem;color:var(--on-ink-muted)}
+  @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  .build{position:absolute;left:10px;top:6px;font:500 1.05rem var(--serif);color:var(--on-ink-muted)}
+  .build b{font-weight:600;font-size:1.6rem;color:var(--accent);font-variant-numeric:tabular-nums}
+  .stage:not(.ready) .build{display:none}
+  .scroll-cue{position:absolute;left:56px;bottom:28px;display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--on-ink-muted)}
+  .scroll-cue::before{content:"";width:1px;height:28px;background:linear-gradient(var(--accent),transparent);animation:cue 1.6s ease-in-out infinite}
+  @keyframes cue{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+  .w>span{display:inline-block;will-change:transform}
+  @media (max-width:860px){.scroll-cue{left:30px;top:134px;bottom:auto;font-size:.8rem}.scroll-cue::before{height:16px}}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:8px;padding:88px 20px calc(96px + env(safe-area-inset-bottom));align-content:start}
+    .stage{order:-1;height:42svh;min-height:300px;margin:0 -20px}
+    .hero h1{font-size:2.6rem;margin-top:4px}
+    .hero .lead{font-size:1rem;margin-top:14px}
+    .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+    .cta .btn{text-align:center;padding:15px 8px}
+    /* first screen is pinned while the tower builds, so it must fit the screen height exactly:
+       text keeps its size, the 3D stage takes whatever height is left */
+    .hero{display:flex;flex-direction:column;align-items:stretch;height:100vh;height:100svh;min-height:0;gap:0;padding:76px 20px calc(88px + env(safe-area-inset-bottom))}
+    .stage{width:auto}
+    .stage{flex:1 1 auto;height:auto;min-height:150px}
+    .hero-text{flex:none}
+    .hero h1{font-size:clamp(2rem,5.4svh,2.6rem)}
+    .hero .lead{margin-top:10px}
+    .cta{margin-top:16px}
+    .scroll-cue{top:118px}
+  }
+  /* phone held sideways: text and tower side by side */
+  @media (max-width:932px) and (max-height:500px) and (orientation:landscape){
+    .hero{display:flex;flex-direction:row;align-items:center;gap:16px;height:100vh;height:100svh;min-height:0;padding:64px 24px 76px}
+    .stage{order:0;flex:1 1 0;height:100%;min-height:0;margin:0}
+    .hero-text{flex:0 0 46%}
+    .hero h1{font-size:clamp(1.7rem,7svh,2.4rem)}
+    .hero .lead{display:none}
+    .cta{display:flex;margin-top:14px}
+    .cta .btn{padding:12px 16px}
+    .scroll-cue{display:none}
+    nav .wrap{height:60px}
+    .logo img{width:40px;height:40px}
+    .mbar{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:10;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgb(var(--ink-rgb) / .96)}
+    .mbar a{display:flex;align-items:center;justify-content:center;height:44px;font-weight:700;text-decoration:none;color:var(--on-ink);border:1px solid var(--ink-line)}
+    .mbar a.wa{background:var(--accent);color:var(--on-accent);border:0}
+  }
 
   /* stats */
-  .stats{background:var(--ink);color:var(--paper);padding:56px 0}
+  .stats{background:var(--ink);color:var(--on-ink);padding:56px 0}
   .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
-  .stats b{display:block;font-family:Fraunces,serif;font-weight:300;font-size:3rem;color:var(--sand)}
+  .stats b{display:block;font-family:var(--serif);font-weight:500;font-size:3rem;line-height:1.15;color:var(--accent)}
   .stats span{font-size:.85rem;opacity:.7}
 
   /* about */
   .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
   .about figure{aspect-ratio:4/5;position:relative}
-  .about figure::after{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--sand);z-index:-1}
-  .about h2,.head h2{font-size:clamp(2rem,4vw,3.2rem);margin:14px 0 24px}
+  .about figure::after{content:"";position:absolute;inset:24px -24px -24px 24px;border:1px solid var(--accent);z-index:-1}
+  .about h2,.head h2{font-size:clamp(2.4rem,5vw,4rem);margin:0 0 20px}
   .about p{color:var(--muted);margin-bottom:16px}
-  .sign{font-family:Fraunces,serif;font-style:italic;font-size:1.3rem;color:var(--ink)!important;margin-top:28px}
+  .sign{font-family:var(--serif);font-style:italic;font-size:1.4rem;color:var(--text)!important;margin-top:28px}
 
   /* services */
-  .services{background:#ece6db}
+  .services{background:var(--paper-2)}
   .head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
   .head p{max-width:40ch;color:var(--muted)}
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-  .svc{background:#ece6db;padding:44px 36px}
-  .svc i{font-style:normal;font-family:Fraunces,serif;color:var(--sand);font-size:1.1rem}
+  .svc{background:var(--paper-2);padding:44px 36px}
+  .svc i{font-style:normal;font-family:Archivo,sans-serif;color:var(--accent);font-size:1.1rem}
   .svc h3{font-size:1.6rem;margin:18px 0 12px}
   .svc p{color:var(--muted);font-size:.95rem}
 
@@ -72,7 +160,7 @@
   .tabs input{display:none}
   .tabs label{padding:10px 22px;border:1px solid var(--line);cursor:pointer;font-size:.85rem;font-weight:500}
   .tabs{flex-wrap:wrap}
-  #all:checked~.head label[for=all],#pan:checked~.head label[for=pan],#rgn:checked~.head label[for=rgn],#shr:checked~.head label[for=shr],#sop:checked~.head label[for=sop],#int:checked~.head label[for=int]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  #all:checked~.head label[for=all],#pan:checked~.head label[for=pan],#rgn:checked~.head label[for=rgn],#shr:checked~.head label[for=shr],#sop:checked~.head label[for=sop],#int:checked~.head label[for=int]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
   /* "All" shows a preview of each project; a project tab shows only that project, with every photo */
   #all:checked~.gallery .more,#all:checked~.gallery .int{display:none}
   #pan:checked~.gallery figure:not(.pan),#rgn:checked~.gallery figure:not(.rgn),#shr:checked~.gallery figure:not(.shr),#sop:checked~.gallery figure:not(.sop),#int:checked~.gallery figure:not(.int){display:none}
@@ -81,59 +169,60 @@
   .plans{display:none;margin-top:56px;padding-top:44px;border-top:1px solid var(--line)}
   #pan:checked~.plans.pan,#rgn:checked~.plans.rgn{display:block}
   .plans h3{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:10px}
-  .plans h4{font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px}
+  .plans h4{font-size:1.15rem;margin:36px 0 14px}
   .plans p{color:var(--muted);max-width:60ch;margin-bottom:24px}
   .plan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-  .plan-grid a{display:block;background:#fff;border:1px solid var(--line);padding:12px;text-decoration:none;transition:border-color .2s}
-  .plan-grid a:hover{border-color:var(--sand)}
+  .plan-grid a{display:block;background:var(--card);color:var(--on-card);border:1px solid var(--line);padding:12px;text-decoration:none;transition:border-color .2s}
+  .plan-grid a:hover{border-color:var(--accent)}
   .plan-grid img{height:170px;object-fit:contain}
   .plan-grid.charts img{height:260px}
   .plan-grid span{display:block;margin-top:10px;font-size:.85rem;font-weight:700}
   .plans .btn{margin-top:28px}
   .gallery-hint{margin-top:20px;color:var(--muted);font-size:.9rem;text-align:center}
   .gallery figure.wide{grid-column:span 2}
-  .projects-info em{font-family:Manrope,sans-serif;font-style:normal;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sand);margin-left:8px}
+  .projects-info em{font-style:normal;font-size:.85rem;font-weight:500;font-stretch:100%;color:var(--muted);margin-left:6px}
   .projects-info{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:-24px 0 32px}
-  .projects-info div{border-left:2px solid var(--sand);padding:4px 0 4px 16px}
-  .projects-info b{display:block;font-family:Fraunces,serif;font-weight:500;font-size:1.2rem}
+  .projects-info div{border-left:2px solid var(--accent);padding:4px 0 4px 16px}
+  .projects-info b{display:block;font-family:Archivo,sans-serif;font-weight:500;font-size:1.2rem}
   .projects-info span{color:var(--muted);font-size:.92rem}
   .gallery a{display:block;height:100%}
   .filters{display:none}
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:380px;gap:16px}
-  .gallery figure{position:relative;overflow:hidden;background:#ccc}
+  .gallery figure{position:relative;overflow:hidden;background:var(--ink-2)}
   .gallery img{transition:transform .8s}
   .gallery figure:hover img{transform:scale(1.05)}
   .gallery figcaption{position:absolute;inset:auto 0 0;padding:60px 22px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.85) 70%)}
-  .gallery figcaption small{display:block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--sand)}
-  .gallery figcaption b{font-family:Fraunces,serif;font-weight:500;font-size:1.25rem}
+  .gallery figcaption small{display:block;font-size:.8rem;font-weight:600;color:var(--glow)}
+  .gallery figcaption b{font-family:Archivo,sans-serif;font-weight:500;font-size:1.25rem}
 
   /* process */
-  .process{background:var(--ink);color:var(--paper)}
-  .process .head p{color:#a9b0c4}
+  .process{background:var(--ink);color:var(--on-ink)}
+  .process .head p{color:var(--on-ink-muted)}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:s}
-  .steps div{border-top:1px solid #243055;padding-top:24px;counter-increment:s}
-  .steps div::before{content:"0" counter(s);font-family:Fraunces,serif;color:var(--sand);font-size:1.1rem}
+  .steps div{border-top:1px solid var(--ink-line);padding-top:24px;counter-increment:s}
+  .steps div::before{content:"0" counter(s);font-family:Archivo,sans-serif;color:var(--accent);font-size:1.1rem}
   .steps h3{font-size:1.4rem;margin:12px 0 8px}
-  .steps p{color:#a9b0c4;font-size:.92rem}
+  .steps p{color:var(--on-ink-muted);font-size:.92rem}
 
   /* testimonial */
   .quote{text-align:center}
-  .quote blockquote{font-family:Fraunces,serif;font-weight:300;font-size:clamp(1.5rem,3vw,2.3rem);max-width:30ch;margin:20px auto 28px;line-height:1.35}
+  .quote blockquote{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(1.5rem,3vw,2.3rem);max-width:30ch;margin:20px auto 28px;line-height:1.35}
   .quote cite{font-style:normal;color:var(--muted);font-size:.9rem}
 
   /* contact */
-  .contact{background:#ece6db}
+  .contact{background:var(--paper-2)}
   .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
   .contact h2{font-size:clamp(2rem,4vw,3.2rem);margin:14px 0 24px}
   .contact dl{display:grid;gap:22px;margin-top:36px}
-  .contact dt{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+  .contact dt{font-size:.9rem;font-weight:600;color:var(--muted)}
   .contact dd{font-size:1.15rem}
   form{display:grid;gap:14px}
-  input,textarea{font:inherit;padding:16px;border:1px solid var(--line);background:var(--paper);width:100%}
-  input:focus,textarea:focus{outline:2px solid var(--sand);outline-offset:-1px}
+  input,textarea{font:inherit;padding:16px;border:1px solid var(--line);background:var(--paper-2);color:var(--text);width:100%}
+  ::placeholder{color:var(--muted)}
+  input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
   form .btn{margin-top:6px;border:0;cursor:pointer;justify-self:start}
 
-  footer{background:var(--ink);color:#8a93ad;padding:36px 0;font-size:.85rem}
+  footer{background:var(--ink);color:var(--on-ink-muted);padding:36px 0;font-size:.85rem}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
   @media (max-width:860px){
@@ -150,7 +239,6 @@
   @media (max-width:520px){
     section{padding:64px 0}
     .head{margin-bottom:32px;gap:20px}
-    .hero{min-height:100svh;padding-bottom:110px}
     .svc{padding:26px 24px}
     .svc h3{font-size:1.35rem;margin:8px 0 6px}
     /* gallery becomes a swipeable row; next card peeks in to hint at swiping */
@@ -169,14 +257,47 @@
     .tabs label{padding:12px 16px;flex:none;white-space:nowrap}
     /* sticky call / WhatsApp bar */
     body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,21,48,.96);backdrop-filter:blur(8px)}
-    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--paper);border:1px solid #2c3a66}
-    .mbar a.wa{background:var(--sand);color:var(--ink);border:0}
+    .mbar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;inset:auto 0 0;z-index:10;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgb(var(--ink-rgb) / .96);backdrop-filter:blur(8px)}
+    .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;font-weight:700;font-size:.95rem;text-decoration:none;color:var(--on-ink);border:1px solid var(--ink-line)}
+    .mbar a.wa{background:var(--accent);color:var(--on-accent);border:0}
+    /* hero on phones: render fills the screen, copy and skyline sit at the bottom */
+    .spot{display:block}
+    .spot-media{position:absolute;inset:0}
+    .spot-media::after{background:linear-gradient(180deg,rgb(var(--ink-rgb) / .6) 0%,rgb(var(--ink-rgb) / 0) 18%,rgb(var(--ink-rgb) / 0) 34%,rgb(var(--ink-rgb) / .82) 58%,var(--ink) 80%)}
+    .tower-sign{font-size:19vw;right:-.06em;top:44%;-webkit-text-stroke:1px rgb(var(--glow-rgb) / .7)}
+    .spot-copy{min-height:100svh;padding:64px 20px 48px}
+    .spot h2,.now>*{margin-right:52px}
+    .spot h2{font-size:3rem;max-width:8ch}
+    .now{padding-top:0}
+    .now-name{font-size:1.4rem}
+    .now-desc{font-size:.92rem}
+    .now .btn{margin-top:14px;padding:13px 20px}
+    .sky{height:112px;margin-top:22px;gap:6px}
+    nav .wrap{height:76px;padding-top:8px}
+    .logo img{width:52px;height:52px}
+    .logo{font-size:1.1rem}
+    /* stats: 2x2 tiles */
+    .stats{padding:8px 0}
+    .stats .wrap{gap:0}
+    .stats .wrap>div{padding:26px 8px;border-bottom:1px solid var(--ink-line)}
+    .stats .wrap>div:nth-child(odd){border-right:1px solid var(--ink-line)}
+    .stats .wrap>div:nth-last-child(-n+2){border-bottom:0}
+    .stats b{font-size:2.4rem}
+    /* services: compact 2-column tiles */
+    .grid3{grid-template-columns:1fr 1fr}
+    .svc{padding:20px 16px}
+    .svc h3{font-size:1.12rem}
+    .svc p{font-size:.8rem;line-height:1.5}
+    .about figure::after{inset:14px -10px -14px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
   }
 </style>
 </head>
 <body>
 
+<div class="intro">
 <nav>
   <div class="wrap">
     <a href="#" class="logo"><img src="logo-small.webp" alt="Nexus Prime Realty logo">Nexus <span>Prime</span> Realty</a>
@@ -189,54 +310,63 @@
   </div>
 </nav>
 
-<header class="hero">
-  <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=70&auto=format" srcset="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=70&auto=format 800w, https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=70&auto=format 1600w" sizes="100vw" fetchpriority="high" alt="Modern two-storey home with glass facade at dusk">
-  <div class="wrap">
-    <p class="eyebrow">Builders · Developers · Interiors</p>
+<header class="hero" id="top">
+  <div class="hero-text">
     <h1>Spaces built to <em>last</em> a lifetime.</h1>
-    <p>From the foundation to the final finish, we design and build homes, commercial buildings and interiors with honest craftsmanship.</p>
-    <a href="#projects" class="btn">View our work →</a>
+    <p class="lead">Commercial hubs and homes, from Pantheon in Bhuj to Raghunandan NX in Mundra.</p>
+    <div class="cta">
+      <a class="btn" href="#landmarks">Explore projects</a>
+      <a class="btn ghost" href="#contact">Book a site visit</a>
+    </div>
   </div>
+  <div class="stage">
+    <img class="poster" src="images/hero/m-pantheon.webp" alt="Pantheon, Bhuj: night view of the facade">
+    <canvas id="tower" role="img" aria-label="3D model of a tower. Drag sideways to rotate it."></canvas>
+    <div class="modes" role="group" aria-label="3D view">
+      <button type="button" data-mode="solid" aria-pressed="true">Solid</button>
+      <button type="button" data-mode="wire" aria-pressed="false">Wireframe</button>
+      <button type="button" data-mode="floors" aria-pressed="false">Floors</button>
+    </div>
+    <p class="hint" aria-hidden="true">Drag to rotate</p>
+    <p class="build" aria-hidden="true"><b>00</b> of 16 floors</p>
+  </div>
+  <p class="scroll-cue" aria-hidden="true">Scroll to build</p>
 </header>
+</div>
+
+<section class="spot" id="landmarks">
+  <div class="spot-media">
+    <img class="on" data-p="0" src="images/hero/m-pantheon.webp" alt="Pantheon, Bhuj: night view of the facade" fetchpriority="high">
+    <img data-p="1" src="images/hero/m-raghunandan.webp" alt="Raghunandan NX, Mundra: corner facade at dusk" loading="lazy">
+    <img data-p="2" src="images/projects/shreeji-1.webp" alt="Shreeji Excelencia: residential tower at night" loading="lazy">
+    <img data-p="3" src="images/projects/sopan-1.webp" alt="Sopan Elegance: evening elevation" loading="lazy">
+    <span class="tower-sign" aria-hidden="true">Pantheon</span>
+  </div>
+  <div class="spot-copy">
+    <h2>Our landmarks.</h2>
+    <div class="now" aria-live="polite">
+      <p class="now-name">Pantheon</p>
+      <p class="now-place">Commercial hub in Bhuj, Kutch</p>
+      <p class="now-desc">2.5 acres of road-facing retail and offices from 400 to 1,250 sq.&nbsp;ft.</p>
+      <a class="btn" href="#projects" data-tab="pan">See photos &amp; plans</a>
+    </div>
+    <div class="sky" role="group" aria-label="Choose a project">
+      <button class="on" aria-pressed="true" data-p="0" data-tab="pan" style="--h:62%"><img src="images/hero/m-pantheon.webp" alt=""><span>Pantheon</span></button>
+      <button aria-pressed="false" data-p="1" data-tab="rgn" style="--h:52%"><img src="images/hero/m-raghunandan.webp" alt=""><span>Raghunandan</span></button>
+      <button aria-pressed="false" data-p="2" data-tab="shr" style="--h:100%"><img src="images/projects/shreeji-1.webp" alt=""><span>Shreeji</span></button>
+      <button aria-pressed="false" data-p="3" data-tab="sop" style="--h:76%"><img src="images/projects/sopan-1.webp" alt=""><span>Sopan</span></button>
+    </div>
+  </div>
+</section>
 
 <div class="stats">
   <div class="wrap">
-    <div><b>20+</b><span>Years of experience</span></div>
-    <div><b>150+</b><span>Projects delivered</span></div>
-    <div><b>1.2M</b><span>Sq. ft. constructed</span></div>
-    <div><b>98%</b><span>Clients who refer us</span></div>
+    <div><b>4</b><span>Landmark projects</span></div>
+    <div><b>4</b><span>Acres of commercial hubs</span></div>
+    <div><b>G+2</b><span>Road-facing retail</span></div>
+    <div><b>400+</b><span>Sq. ft. office spaces</span></div>
   </div>
 </div>
-
-<section class="about" id="about">
-  <div class="wrap">
-    <figure><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=70&auto=format" alt="Construction site at sunset with building framework"></figure>
-    <div>
-      <p class="eyebrow">About us</p>
-      <h2>Two decades of building trust, brick by brick.</h2>
-      <p>Founded by Rajesh Mehta in 2005, Nexus Prime Realty started with a single residential project and a simple promise: build every home as if it were our own.</p>
-      <p>Today we deliver independent villas, apartment complexes, commercial spaces and complete interior fit-outs, managing everything in-house so our clients deal with one team, one timeline and one budget.</p>
-      <p class="sign">— Rajesh Mehta, Founder</p>
-    </div>
-  </div>
-</section>
-
-<section class="services" id="services">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="eyebrow">What we do</p><h2>End-to-end construction.</h2></div>
-      <p>One accountable team from approvals and design through construction, finishing and handover.</p>
-    </div>
-    <div class="grid3">
-      <div class="svc"><i>01</i><h3>Residential</h3><p>Independent homes, villas and bungalows built to your plans, or designed with our architects.</p></div>
-      <div class="svc"><i>02</i><h3>Commercial</h3><p>Offices, showrooms and mixed-use buildings engineered for durability and efficient operation.</p></div>
-      <div class="svc"><i>03</i><h3>Interiors</h3><p>Turnkey interiors: modular kitchens, wardrobes, false ceilings, lighting and custom furniture.</p></div>
-      <div class="svc"><i>04</i><h3>Renovation</h3><p>Structural upgrades, extensions and complete makeovers of existing homes and offices.</p></div>
-      <div class="svc"><i>05</i><h3>Apartments</h3><p>Multi-storey residential developments with quality materials and timely possession.</p></div>
-      <div class="svc"><i>06</i><h3>Project management</h3><p>Approvals, contractors, procurement and quality control handled for you, start to finish.</p></div>
-    </div>
-  </div>
-</section>
 
 <section id="projects">
   <div class="wrap">
@@ -247,7 +377,7 @@
     <input type="radio" name="f" id="sop" class="filters">
     <input type="radio" name="f" id="int" class="filters">
     <div class="head">
-      <div><p class="eyebrow">Commercial &amp; residential</p><h2>Our projects.</h2></div>
+      <div><h2>Our projects.</h2></div>
       <div class="tabs">
         <label for="all">All</label>
         <label for="pan">Pantheon</label>
@@ -326,10 +456,39 @@
   </div>
 </section>
 
+<section class="about" id="about">
+  <div class="wrap">
+    <figure><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=70&auto=format" alt="Construction site at sunset with building framework"></figure>
+    <div>
+      <h2>Two decades of building trust, brick by brick.</h2>
+      <p>Founded by Rajesh Mehta in 2005, Nexus Prime Realty started with a single residential project and a simple promise: build every home as if it were our own.</p>
+      <p>Today we deliver independent villas, apartment complexes, commercial spaces and complete interior fit-outs, managing everything in-house so our clients deal with one team, one timeline and one budget.</p>
+      <p class="sign">— Rajesh Mehta, Founder</p>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>End-to-end construction.</h2></div>
+      <p>One accountable team from approvals and design through construction, finishing and handover.</p>
+    </div>
+    <div class="grid3">
+      <div class="svc"><h3>Residential</h3><p>Independent homes, villas and bungalows built to your plans, or designed with our architects.</p></div>
+      <div class="svc"><h3>Commercial</h3><p>Offices, showrooms and mixed-use buildings engineered for durability and efficient operation.</p></div>
+      <div class="svc"><h3>Interiors</h3><p>Turnkey interiors: modular kitchens, wardrobes, false ceilings, lighting and custom furniture.</p></div>
+      <div class="svc"><h3>Renovation</h3><p>Structural upgrades, extensions and complete makeovers of existing homes and offices.</p></div>
+      <div class="svc"><h3>Apartments</h3><p>Multi-storey residential developments with quality materials and timely possession.</p></div>
+      <div class="svc"><h3>Project management</h3><p>Approvals, contractors, procurement and quality control handled for you, start to finish.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="process">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow">How we work</p><h2>A clear, simple process.</h2></div>
+      <div><h2>A clear, simple process.</h2></div>
       <p>No surprises. You know the plan, the cost and the timeline before we break ground.</p>
     </div>
     <div class="steps">
@@ -343,7 +502,6 @@
 
 <section class="quote">
   <div class="wrap">
-    <p class="eyebrow">Client words</p>
     <blockquote>“They delivered our home two weeks early, and the finish is better than anything we imagined.”</blockquote>
     <cite>— Priya &amp; Anil Kapoor, The Palm Residence</cite>
   </div>
@@ -352,7 +510,6 @@
 <section class="contact" id="contact">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Get in touch</p>
       <h2>Let's build something together.</h2>
       <dl>
         <div><dt>Phone</dt><dd><a href="tel:+919800000000">+91 98000 00000</a></dd></div>
@@ -384,5 +541,148 @@
   <a class="wa" href="https://wa.me/919800000000">WhatsApp</a>
 </div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script>
+  // The first screen is pinned; scrolling builds the tower floor by floor (GSAP ScrollTrigger drives `S.build`).
+  // Drag sideways to rotate. Solid / Wireframe / Floors views. Photo fallback if WebGL or scripts are unavailable.
+  document.addEventListener('DOMContentLoaded', () => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const hasGsap = !!(window.gsap && window.ScrollTrigger);
+    if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+    const S = {intro: 0, scroll: 0, get build() { return still || !hasGsap ? 1 : Math.min(1, .3 * this.intro + this.scroll); }};
+
+    // ---------- 3D tower
+    const stage = document.querySelector('.stage'), canvas = document.getElementById('tower');
+    let renderer;
+    if (window.THREE && stage) { try { renderer = new THREE.WebGLRenderer({canvas, antialias: true, alpha: true}); } catch (e) {} }
+    if (renderer) {
+      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, .1, 300);
+      const GOLD = 0xd4a64a, STONE = 0xbfb19a;
+      scene.add(new THREE.HemisphereLight(0xfff1dc, 0x0b0d12, .7));
+      const sun = new THREE.DirectionalLight(0xffe2b0, 1.1); sun.position.set(12, 22, 10); scene.add(sun);
+      const grid = new THREE.GridHelper(60, 30, GOLD, 0x2a2f3a); grid.material.transparent = true; grid.material.opacity = .35; scene.add(grid);
+      const windows = seed => {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 64; const g = c.getContext('2d');
+        g.fillStyle = '#0e131b'; g.fillRect(0, 0, 512, 64);
+        for (let x = 0; x < 12; x++) { const h = Math.abs(Math.sin((x + 1) * 12.9898 + seed * 78.233)) % 1;
+          g.fillStyle = h > .3 ? `rgba(239,207,138,${.25 + h * .55})` : 'rgba(64,80,104,.55)';
+          g.fillRect(x * 42.6 + 3, 8, 37, 48); }
+        const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+      };
+      const tower = new THREE.Group(), floors = [], solids = [];
+      const stone = new THREE.MeshStandardMaterial({color: STONE, roughness: .7});
+      const edge = new THREE.LineBasicMaterial({color: GOLD, transparent: true, opacity: .35});
+      const box = (w, h, d, mat, y, parent) => {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.y = y; parent.add(m); solids.push(m);
+        const l = new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), edge); l.position.y = y; parent.add(l);
+        return m;
+      };
+      box(7, 1.2, 7, stone, .6, tower);
+      const N = 16, FH = .62, base = 1.2;
+      const glass = [0, 1, 2, 3].map(i => new THREE.MeshStandardMaterial({map: windows(i), emissive: 0xf2c879, emissiveMap: windows(i), emissiveIntensity: .35, roughness: .25, metalness: .3}));
+      for (let i = 0; i < N; i++) {
+        const f = new THREE.Group(); f.userData.y = base + i * FH;
+        box(4.5, .08, 4.5, stone, .04, f);
+        f.userData.glass = box(4, FH - .08, 4, glass[i % 4], .08 + (FH - .08) / 2, f);
+        tower.add(f); floors.push(f);
+      }
+      const crown = new THREE.Group(); crown.userData.y = base + N * FH;
+      box(3.2, .7, 3.2, stone, .35, crown); box(2.2, .7, 2.2, stone, 1.05, crown); box(1.2, .8, 1.2, stone, 1.8, crown);
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(.04, .09, 2, 8), new THREE.MeshStandardMaterial({color: GOLD, metalness: .8, roughness: .3}));
+      spire.position.y = 3.2; crown.add(spire); solids.push(spire);
+      tower.add(crown); floors.push(crown); scene.add(tower);
+
+      let mode = 'solid', spread = 0, rot = .7, dragging = false, lastX = 0;
+      const counter = stage.querySelector('.build b');
+      document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => {
+        mode = b.dataset.mode;
+        document.querySelectorAll('.modes button').forEach(x => x.setAttribute('aria-pressed', x === b));
+        solids.forEach(o => o.visible = mode !== 'wire'); edge.opacity = mode === 'wire' ? 1 : .35;
+      }));
+      canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; canvas.setPointerCapture(e.pointerId); });
+      canvas.addEventListener('pointermove', e => { if (dragging) { rot += (e.clientX - lastX) * .008; lastX = e.clientX; } });
+      ['pointerup', 'pointercancel'].forEach(t => canvas.addEventListener(t, () => dragging = false));
+      const fit = () => { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+      addEventListener('resize', fit); fit();
+
+      let visible = true, raf = 0;
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) loop(); }).observe(stage);
+      function loop() {
+        cancelAnimationFrame(raf);
+        if (!visible || document.hidden) return;
+        const b = S.build;
+        if (!dragging && !still) rot += .002 + (1 - b) * .004;          // turns a little faster while it is going up
+        tower.rotation.y = rot;
+        spread += ((mode === 'floors' ? 1 : 0) - spread) * (still ? 1 : .08);
+        floors.forEach((f, i) => {
+          const t = Math.max(0, Math.min(1, b * (N + 1) - i));            // 0 = not built yet, 1 = in place
+          f.visible = t > 0;
+          f.position.y = f.userData.y + (1 - t) * (1 - t) * 4 + spread * i * .85;   // drops in from above
+          if (f.userData.glass) f.userData.glass.visible = mode !== 'wire' && t > .55; // frame first, then glazing
+        });
+        glass.forEach(m => m.emissiveIntensity = .05 + Math.pow(b, 3) * .4);  // lights come on as it completes
+        counter.textContent = String(Math.min(16, Math.round(b * N))).padStart(2, '0');
+        const d = (canvas.clientWidth < 500 ? 34 : 30) + spread * 18, y = 2.5 + b * 3.5 + spread * 7;
+        camera.position.set(d * .7, y + 4 + b * 2, d * .7); camera.lookAt(0, y, 0);
+        renderer.render(scene, camera);
+        raf = requestAnimationFrame(loop);
+      }
+      document.addEventListener('visibilitychange', loop);
+      stage.classList.add('ready'); loop();
+    }
+
+    if (!hasGsap || still) return;
+
+    // ---------- choreography
+    const words = el => { el.innerHTML = el.innerHTML.split(/(\s+|<em>.*?<\/em>)/).filter(Boolean)
+      .map(w => /^\s+$/.test(w) ? w : `<span class="w"><span>${w}</span></span>`).join(''); return el.querySelectorAll('.w>span'); };
+
+    gsap.to(S, {intro: 1, duration: 2.2, ease: 'power2.out', delay: .2});
+    gsap.from(words(document.querySelector('.hero h1')), {yPercent: 110, duration: 1, ease: 'power4.out', stagger: .06, delay: .15});
+    ScrollTrigger.create({trigger: '.intro', start: 'top top', end: '+=140%', pin: true, scrub: 1,
+      onUpdate: self => { S.scroll = self.progress; gsap.set('.scroll-cue', {opacity: 1 - self.progress * 6}); }});
+
+    // section headings rise in word by word, once
+    document.querySelectorAll('section h2').forEach(h => gsap.from(words(h), {yPercent: 110, duration: .9, ease: 'power4.out', stagger: .05,
+      scrollTrigger: {trigger: h, start: 'top 85%', once: true}}));
+    // project renders wipe in from the bottom
+    gsap.from('.spot-media', {clipPath: 'inset(100% 0 0 0)', duration: 1.4, ease: 'power3.inOut', scrollTrigger: {trigger: '.spot', start: 'top 70%', once: true}});
+    gsap.from('.tower-sign', {yPercent: 40, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: {trigger: '.spot', start: 'top 60%', once: true}});
+    // stats count up
+    document.querySelectorAll('.stats b').forEach(b => {
+      const m = b.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+      const o = {v: 0}; b.textContent = '0' + m[2];
+      gsap.to(o, {v: +m[1], duration: 1.6, ease: 'power2.out', scrollTrigger: {trigger: b, start: 'top 90%', once: true},
+        onUpdate: () => b.textContent = Math.round(o.v) + m[2]});
+    });
+    addEventListener('load', () => ScrollTrigger.refresh());
+  });
+</script>
+<script>
+  // skyline: tap a tower to show that project's render and details
+  const P = [
+    {name:'Pantheon', place:'Commercial hub in Bhuj, Kutch', desc:'2.5 acres of road-facing retail and offices from 400 to 1,250 sq.\u00a0ft.'},
+    {name:'Raghunandan NX', place:'Commercial hub in Mundra', desc:'1.5 acres of road-facing retail on G+2 and offices from 400 to 800 sq.\u00a0ft.'},
+    {name:'Shreeji Excelencia', place:'Residential high-rise', desc:'A residential tower with a landscaped podium and a grand entrance plaza.'},
+    {name:'Sopan Elegance', place:'Residential', desc:'Premium 3 BHK homes with a clubhouse, pool and kids\u2019 play area.'}
+  ];
+  const hero = document.querySelector('.spot'), q = s => hero.querySelector(s);
+  hero.querySelectorAll('.sky button').forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.p, d = P[i];
+    hero.querySelectorAll('[data-p]').forEach(el => el.classList.toggle('on', +el.dataset.p === i));
+    hero.querySelectorAll('.sky button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    q('.tower-sign').textContent = d.name.split(' ')[0];
+    q('.now-name').textContent = d.name; q('.now-place').textContent = d.place; q('.now-desc').textContent = d.desc;
+    q('.now .btn').dataset.tab = b.dataset.tab;
+  }));
+  // "See photos & plans" opens the projects section on the same project
+  document.querySelectorAll('a[data-tab]').forEach(a => a.addEventListener('click', () => {
+    const r = document.getElementById(a.dataset.tab); if (r) r.checked = true;
+  }));
+</script>
+</script>
 </body>
 </html>
