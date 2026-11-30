@@ -26,10 +26,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Add the build as a normal commit on top of main (never a force push): Hostinger updates with `git pull`,
+      # which refuses a rewritten history and silently keeps the old site.
       - name: Publish dist/ to main
         run: |
-          cd dist
-          git init -q -b main
+          git clone -q --depth 1 --branch main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" "$RUNNER_TEMP/site"
+          cd "$RUNNER_TEMP/site"
+          git rm -rq --ignore-unmatch .
+          cp -R "$GITHUB_WORKSPACE/dist/." .
           git add -A
+          if git diff --cached --quiet; then echo "Build unchanged, nothing to publish"; exit 0; fi
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Build of ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" main
+          git push -q origin main

@@ -33,7 +33,7 @@ aurea-redesign (source)  ──push──▶  GitHub Action builds  ──▶  m
 ```
 
 - **Work on `aurea-redesign`.** That branch holds the source code.
-- **`main` holds build output only.** The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `aurea-redesign`. It runs `npm run build` and force-pushes `dist/` to `main`. Never commit to `main` by hand, because the next build overwrites it.
+- **`main` holds build output only.** The workflow in [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) runs on every push to `aurea-redesign`. It runs `npm run build` and adds `dist/` to `main` as a normal commit. Never force-push `main`: Hostinger updates with `git pull`, which refuses rewritten history and silently keeps the old site. Don't edit `main` by hand either, because the next build replaces its files.
 - **Hostinger deploys `main`** into `public_html` (Websites → the site → Advanced → Git). If a build reaches `main` but the live site doesn't change, click **Redeploy** there: Hostinger's auto-deploy doesn't always react to pushes made by GitHub Actions.
 - **Rolling back:** re-run an older workflow run, or push a revert to `aurea-redesign`. The original static site, before the Astro move, is kept at the tag `old-static-site`. Earlier design stages are tagged `before-redesign`, `before-beige-update` and `before-unslop-header`.
 
