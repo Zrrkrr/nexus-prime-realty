@@ -75,12 +75,15 @@
   gap: clamp(8px, 0.8vw, 12px);
 }
 .nav-wordmark__mark {
-  width: clamp(24px, 1.6vw + 8px, 32px);
+  width: clamp(32px, 2vw + 12px, 44px);
   height: auto;
   aspect-ratio: 1;
   border-radius: 50%;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 70%, transparent);
+  box-shadow: 0 0 0 2px var(--color-gold), 0 2px 10px color-mix(in srgb, var(--color-gold) 45%, transparent);
 }
+.nav-pill--wordmark { color: var(--color-accent); }
+.nav-wordmark__realty { color: var(--color-gold); font-size: 0.62em; letter-spacing: 0.3em; }
+@media (max-width: 480px) { .nav-wordmark__realty { display: none; } }
 
 .menu-panel {
   display: flex;

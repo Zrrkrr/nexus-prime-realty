@@ -28,8 +28,8 @@
 
 /* Sections — order preserves original cascade */
 @import './sections/section.css' layer(sections);
-@import './sections/hero.css' layer(sections);
 @import './sections/vision.css' layer(sections);
+@import './sections/explorer.css' layer(sections);
 @import './sections/lifestyle.css' layer(sections);
 @import './sections/residences.css' layer(sections);
 @import './sections/neighbourhood.css' layer(sections);

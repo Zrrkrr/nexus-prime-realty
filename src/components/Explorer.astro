@@ -1,0 +1,70 @@
+---
+// The front page: logo splash -> tower -> floor -> flat. Behaviour lives in src/lib/tower-explorer.js.
+import { Image } from 'astro:assets';
+
+import fallback from '../assets/projects/pantheon-2.webp';
+---
+
+<script is:inline>document.documentElement.classList.add('is-splash');</script>
+<noscript><style>.splash { display: none; } html.is-splash { overflow: auto; }</style></noscript>
+<div class="splash" data-splash aria-hidden="true">
+  <img src="/logo.webp" alt="" width="240" height="240" fetchpriority="high" />
+  <p class="splash__name">Nexus Prime <span>Realty</span></p>
+</div>
+
+<section class="explorer" id="explore" data-explorer data-mode="loading" aria-label="Explore a home">
+  <div class="explorer__stage">
+    <!-- Shown only if the 3D can't run -->
+    <div class="explorer__fallback">
+      <Image src={fallback} alt="Pantheon, Bhuj: night view of the facade" widths={[768, 1280]} sizes="100vw" />
+    </div>
+    <canvas class="explorer__canvas" data-explorer-canvas aria-hidden="true"></canvas>
+
+    <!-- building view -->
+    <div class="explorer__intro" data-ui="tower">
+      <div class="explorer__brand">
+        <img class="explorer__logo" src="/logo.webp" alt="" width="96" height="96" />
+        <h1 class="explorer__name">Nexus Prime <span>Realty</span></h1>
+      </div>
+      <p class="explorer__heading">Homes designed, finished and ready to move in.</p>
+      <p class="explorer__note">Pick a floor to look inside. Sample tower; layouts are illustrative.</p>
+    </div>
+    <div class="explorer__card" data-ui="tower">
+      <div class="explorer__floor">
+        <button type="button" class="explorer__step" data-floor-step="-1" aria-label="Floor down">&darr;</button>
+        <p><span>Floor</span> <span class="explorer__floor-num" data-floor-num aria-live="polite">10</span></p>
+        <button type="button" class="explorer__step" data-floor-step="1" aria-label="Floor up">&uarr;</button>
+      </div>
+      <p class="explorer__avail">4 homes · 2 BHK and 2 BHK + Study</p>
+      <button type="button" class="btn btn--primary" data-enter-floor>Enter floor 10</button>
+      <p class="explorer__tip">Hover or tap a floor · drag to turn</p>
+    </div>
+
+    <!-- floor view -->
+    <div class="explorer__bar" data-ui="floor">
+      <p class="explorer__title"><span data-floor-title></span><span class="explorer__title-sub">Choose a home</span></p>
+      <button type="button" class="btn btn--primary" data-leave-floor>Back to building</button>
+    </div>
+    <div class="explorer__labels" data-ui="floor" data-labels role="group" aria-label="Homes on this floor"></div>
+    <p class="explorer__tip explorer__tip--bottom" data-ui="floor">Tap a home to step inside · drag to turn · Esc to go back</p>
+
+    <!-- inside a flat -->
+    <div class="explorer__bar" data-ui="flat">
+      <p class="explorer__title" data-inside-title></p>
+      <button type="button" class="btn btn--primary" data-exit-flat>Back to floor</button>
+    </div>
+    <div class="explorer__tools" data-ui="flat">
+      <div class="explorer__styles" role="group" aria-label="Interior style">
+        <button type="button" data-style="warm" aria-pressed="true">Warm</button>
+        <button type="button" data-style="nordic" aria-pressed="false">Nordic</button>
+        <button type="button" data-style="dark" aria-pressed="false">Dark</button>
+      </div>
+      <button type="button" class="explorer__xray" data-xray aria-pressed="false">How it's built</button>
+    </div>
+    <div class="explorer__bottom" data-ui="flat">
+      <p class="explorer__room-name" data-room-name aria-live="polite"></p>
+      <div class="explorer__rooms" data-rooms role="group" aria-label="Go to room"></div>
+      <p class="explorer__tip">Drag to look around · tap the floor to walk · Esc to go back</p>
+    </div>
+  </div>
+</section>

@@ -5,7 +5,7 @@ import { initCardSliders } from './card-slider';
 import { initLenis } from './lenis';
 import { initLifestyleSlider } from './lifestyle-slider';
 // @ts-expect-error plain JS module
-import { initHeroBuildings } from './hero-buildings.js';
+import { initTowerExplorer } from './tower-explorer.js';
 import { initNav } from './nav';
 import { initNeighbourhood } from './neighbourhood';
 import { initOverlays } from './overlays';
@@ -80,7 +80,7 @@ function scheduleFooterShaders() {
 function onPageLoad() {
   initLenis();
   initNav();
-  initHeroBuildings();
+  initTowerExplorer();
   initAnimations();
   initLifestyleSlider();
   initNeighbourhood();

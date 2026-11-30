@@ -35,7 +35,10 @@ export const nav = {
       { label: 'Projects', href: '/#projects' },
       { label: 'Interiors', href: '/#interiors' },
     ],
-    links: [{ label: 'Locations', href: '/#locations' }],
+    links: [
+      { label: 'Explore a home', href: '/#explore' },
+      { label: 'Locations', href: '/#locations' },
+    ],
     secondaryLinks: [
       { label: 'Terms & Conditions', href: '/terms/' },
       { label: 'Privacy Policy', href: '/privacy/' },
@@ -48,6 +51,7 @@ export const footerLinkGroups: NavLink[][] = [
     { label: 'How we work', href: '/#approach' },
     { label: 'Projects', href: '/#projects' },
     { label: 'Interiors', href: '/#interiors' },
+    { label: 'Explore a home', href: '/#explore' },
     { label: 'Locations', href: '/#locations' },
   ],
   [
