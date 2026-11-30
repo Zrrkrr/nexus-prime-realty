@@ -1,0 +1,39 @@
+---
+// One page per real project (samples are left out), built from src/data/projects.js.
+// Shareable link with its own title and preview image, e.g. /projects/pantheon/
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects.js';
+
+export function getStaticPaths() {
+  return projects.filter(p => !p.sample).map(p => ({ params: { slug: p.slug }, props: { project: p } }));
+}
+const { project: p } = Astro.props;
+const [cover, ...rest] = p.photos;
+const others = projects.filter(x => !x.sample && x.id !== p.id);
+---
+<Base title={`${p.name} — Nexus Prime Realty`} description={p.desc} image={cover.src}>
+  <main class="proj">
+    <div class="wrap">
+      <a class="proj-back" href="/#projects">All projects</a>
+      <h1>{p.name}</h1>
+      <p class="pv-meta">{p.meta}</p>
+      <p class="proj-desc">{p.desc}</p>
+      <div class="proj-cta">
+        <a class="btn" href="/#contact">Book a site visit</a>
+        <a class="btn ghost" href="https://wa.me/919800000000">Ask on WhatsApp</a>
+      </div>
+    </div>
+    <figure class="proj-cover"><img src={cover.src} alt={`${p.name}: ${cover.cap.toLowerCase()}`} fetchpriority="high"><figcaption>{cover.cap}</figcaption></figure>
+    <div class="wrap proj-gallery">
+      {rest.map(ph => (
+        <figure><img src={ph.src} alt={`${p.name}: ${ph.cap.toLowerCase()}`} loading="lazy"><figcaption>{ph.cap}</figcaption></figure>
+      ))}
+    </div>
+    <div class="wrap proj-more">
+      <h2>More projects</h2>
+      <ul>
+        {others.map(o => <li><a href={`/projects/${o.slug}/`}><img src={o.photos[0].thumb} alt="" loading="lazy"><span class="pk-name">{o.name}</span><span class="pk-meta">{o.meta}</span></a></li>)}
+      </ul>
+    </div>
+  </main>
+</Base>

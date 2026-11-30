@@ -1,0 +1,33 @@
+---
+// "Our landmarks": one project at a time over its render, a skyline of tower tiles to switch, auto-advances every 6s.
+import { landmarks } from '../data/projects.js';
+const first = landmarks[0];
+const items = landmarks.map(p => ({ name: p.name, place: p.landmark.place, desc: p.landmark.line }));
+const short = (name) => name.split(' ')[0];
+---
+<section class="spot" id="landmarks" data-items={JSON.stringify(items)}>
+  <div class="spot-media">
+    {landmarks.map((p, i) => i === 0
+      ? <img class="on" data-p={i} src={p.landmark.image} alt={p.landmark.alt} loading="lazy">
+      : <img data-p={i} data-src={p.landmark.image} alt={p.landmark.alt} loading="lazy">)}
+    <span class="tower-sign" aria-hidden="true">{short(first.name)}</span>
+  </div>
+  <div class="spot-copy">
+    <h2>Our landmarks</h2>
+    <div class="now" aria-live="polite">
+      <p class="now-name">{first.name}</p>
+      <p class="now-place">{first.landmark.place}</p>
+      <p class="now-desc">{first.landmark.line}</p>
+      <a class="btn" href="#projects" data-tab={first.id}>See photos</a>
+    </div>
+    <div class="sky" role="group" aria-label="Choose a project">
+      {landmarks.map((p, i) => (
+        <button class={i === 0 ? 'on' : undefined} aria-pressed={i === 0 ? 'true' : 'false'} data-p={i} data-tab={p.id} style={`--h:${p.landmark.height}`}>
+          <img src={p.landmark.thumb} alt="" loading="lazy"><span>{short(p.name)}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>import '../scripts/landmarks.js';</script>

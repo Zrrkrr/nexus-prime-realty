@@ -1,0 +1,51 @@
+---
+// "Our projects": pick a project (tabs), browse its photos (scroll-snap carousel).
+// The first project is open by default. To keep the first visit light, only its first two photos have a src;
+// the rest (and every photo of the other projects) load when you reach them.
+import { projects } from '../data/projects.js';
+---
+<section id="projects">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Our projects</h2></div>
+      <p>Choose a project to see its photos.</p>
+    </div>
+    <div class="picker" role="tablist" aria-label="Projects">
+      {projects.map((p, k) => (
+        <button class="pk" id={`pk-${p.id}`} role="tab" aria-selected={k === 0 ? 'true' : 'false'} aria-controls={`pv-${p.id}`} data-p={p.id} tabindex={k === 0 ? undefined : '-1'}>
+          <img src={p.photos[0].thumb} alt="" loading="lazy"><span class="pk-name">{p.name}</span><span class="pk-meta">{p.meta}</span>
+          {p.sample && <span class="tag">Sample</span>}
+        </button>
+      ))}
+    </div>
+    {projects.map((p, k) => (
+      <div class="pv" id={`pv-${p.id}`} role="tabpanel" aria-labelledby={`pk-${p.id}`} hidden={k !== 0}>
+        <div class="pv-head">
+          <div>
+            <h3>{p.name}{p.sample && <> <span class="tag">Sample</span></>}</h3>
+            <p class="pv-meta">{p.meta}</p>
+            <p class="pv-desc">{p.desc}</p>
+            {!p.sample && <a class="pv-link" href={`/projects/${p.slug}/`}>Open project page</a>}
+          </div>
+          <div class="pv-ctrl">
+            <button class="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+            <span class="count" aria-live="polite">1 / {p.photos.length}</span>
+            <button class="next" aria-label="Next photo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          </div>
+        </div>
+        <div class="track" tabindex="0" aria-label={`${p.name} photos`}>
+          {p.photos.map((ph, i) => (k === 0 && i < 2)
+            ? <figure><img src={ph.src} alt={`${p.name}: ${ph.cap.toLowerCase()}`} loading="lazy"><figcaption>{ph.cap}</figcaption></figure>
+            : <figure><img data-src={ph.src} alt={`${p.name}: ${ph.cap.toLowerCase()}`} loading="lazy"><figcaption>{ph.cap}</figcaption></figure>)}
+        </div>
+        <div class="thumbs">
+          {p.photos.map((ph, i) => (
+            <button class={i === 0 ? 'th on' : 'th'} data-i={i} aria-label={`Photo ${i + 1}: ${ph.cap}`}><img src={ph.thumb} alt="" loading="lazy"></button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>import '../scripts/projects.js';</script>
