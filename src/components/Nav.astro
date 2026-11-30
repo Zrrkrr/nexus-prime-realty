@@ -1,5 +1,5 @@
 ---
-import { nav } from '@data/site';
+import { nav, site } from '@data/site';
 ---
 
 <header class="header" data-nav>
@@ -25,7 +25,10 @@ import { nav } from '@data/site';
       <span>Menu</span>
     </button>
 
-    <a href="/" class="nav-pill nav-pill--wordmark"> AUREA </a>
+    <a href="/" class="nav-pill nav-pill--wordmark" aria-label={`${site.name}, home`}>
+      <img class="nav-wordmark__mark" src="/logo-small.webp" alt="" width="28" height="28" />
+      <span>NEXUS PRIME</span>
+    </a>
 
     <a href={nav.cta.href} class="nav-pill nav-pill--cta">
       {nav.cta.label}

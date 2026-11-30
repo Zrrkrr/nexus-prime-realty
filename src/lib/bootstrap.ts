@@ -1,10 +1,11 @@
 // Single entry for all client modules. Heavy modules lazy + idle-gated.
 
 import { initAnimations } from './animations';
-import { initCalendar } from './calendar';
 import { initCardSliders } from './card-slider';
 import { initLenis } from './lenis';
 import { initLifestyleSlider } from './lifestyle-slider';
+// @ts-expect-error plain JS module
+import { initHeroBuildings } from './hero-buildings.js';
 import { initNav } from './nav';
 import { initNeighbourhood } from './neighbourhood';
 import { initOverlays } from './overlays';
@@ -79,12 +80,12 @@ function scheduleFooterShaders() {
 function onPageLoad() {
   initLenis();
   initNav();
+  initHeroBuildings();
   initAnimations();
   initLifestyleSlider();
   initNeighbourhood();
   initVisionScroll();
   initOverlays();
-  initCalendar();
   initCardSliders();
   initReveal();
   scheduleFooterShaders();

@@ -1,0 +1,40 @@
+# Facts shown in the project renders; confirm details with the client.
+order: 4
+name: "Sopan Elegance"
+heading: "Premium 3 BHK homes"
+slug: sopan-elegance
+detail: "A clubhouse, pool and kids’ play area."
+description: "Premium 3 BHK residences arranged around a central courtyard, with a clubhouse, a pool and a kids’ play area."
+image: ../../assets/projects/sopan-1.webp
+alt: "Sopan Elegance: evening elevation"
+gallery:
+  - src: ../../assets/projects/sopan-1.webp
+    alt: "Sopan Elegance evening elevation"
+  - src: ../../assets/projects/sopan-2.webp
+    alt: "Street elevation"
+  - src: ../../assets/projects/sopan-3.webp
+    alt: "Entrance and parking"
+  - src: ../../assets/projects/sopan-4.webp
+    alt: "Clubhouse and pool"
+  - src: ../../assets/projects/sopan-5.webp
+    alt: "Kids’ play area"
+  - src: ../../assets/projects/sopan-6.webp
+    alt: "Central courtyard"
+  - src: ../../assets/projects/sopan-7.webp
+    alt: "Main entrance"
+  - src: ../../assets/projects/sopan-8.webp
+    alt: "Construction progress"
+overview:
+  - label: "Type"
+    value: "Residential"
+  - label: "Homes"
+    value: "3 BHK"
+highlights:
+  - label: "Clubhouse"
+    value: "Yes"
+  - label: "Pool"
+    value: "Yes"
+  - label: "Kids’ play area"
+    value: "Yes"
+  - label: "Courtyard"
+    value: "Central"

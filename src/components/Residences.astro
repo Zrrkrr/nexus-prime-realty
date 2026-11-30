@@ -2,13 +2,16 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 
-const residences = (await getCollection('residences')).sort((a, b) => a.data.order - b.data.order);
+import { whatsappLink } from '@data/site';
+
+const residences = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const enquire = (name: string) => whatsappLink(`Hi, I'd like to know more about ${name}.`);
 ---
 
-<section class="residences" id="residences" data-reveal>
-  <p class="residences__label">The Residences</p>
+<section class="residences" id="projects" data-reveal>
+  <p class="residences__label">Our projects</p>
   <h2 class="residences__heading text-section-heading">
-    Three residence types. One address on the bay.
+    Commercial hubs and homes, from Bhuj to Mundra.
   </h2>
 
   <div class="residences__grid">
@@ -55,18 +58,21 @@ const residences = (await getCollection('residences')).sort((a, b) => a.data.ord
             </button>
           </div>
           <div class="card__info">
-            <p class="card__eyebrow">{r.name}</p>
+            <p class="card__eyebrow">
+              {r.name}
+              {r.sample && <span class="tag">Sample</span>}
+            </p>
             <h3 class="card__name">{r.heading}</h3>
             <p class="card__detail">{r.detail}</p>
             <div class="card__actions">
-              <button
+              <a
                 class="btn btn--primary card__cta"
-                type="button"
-                data-overlay-trigger="calendar"
-                data-residence={r.slug}
+                href={enquire(r.name)}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                View Rates
-              </button>
+                Enquire
+              </a>
               <button
                 class="btn btn--ghost card__cta"
                 type="button"
@@ -85,119 +91,7 @@ const residences = (await getCollection('residences')).sort((a, b) => a.data.ord
 
 <!-- Overlays live outside <section> so GSAP transforms don't break position:fixed -->
 
-<!-- Calendar overlay (shared, one instance) -->
-<div
-  class="overlay overlay--calendar"
-  data-overlay="calendar"
-  inert
-  role="dialog"
-  aria-label="View Rates"
->
-  <div class="overlay__backdrop" data-overlay-close></div>
-  <div class="overlay__panel">
-    <button class="overlay__close" type="button" data-overlay-close aria-label="Close">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-        <path
-          d="M15 5L5 15M5 5l10 10"
-          stroke="currentColor"
-          stroke-width="1.5"
-          stroke-linecap="round"></path>
-      </svg>
-    </button>
-    <div class="calendar" data-calendar>
-      <div class="calendar__toggle">
-        <button class="calendar__toggle-btn is-active" type="button" data-calendar-mode="specific"
-          >Specific Dates</button
-        >
-        <button class="calendar__toggle-btn" type="button" data-calendar-mode="flexible"
-          >Flexible Dates</button
-        >
-      </div>
-
-      <!-- Specific dates view -->
-      <div class="calendar__specific" data-calendar-view="specific">
-        <div class="calendar__header-row">
-          <button
-            class="calendar__nav"
-            type="button"
-            data-calendar-prev
-            aria-label="Previous months"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M10 4L6 8l4 4"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-          </button>
-          <span class="calendar__header-label" data-calendar-header-left></span>
-          <span class="calendar__header-label" data-calendar-header-right></span>
-          <button class="calendar__nav" type="button" data-calendar-next aria-label="Next months">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M6 4l4 4-4 4"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"></path>
-            </svg>
-          </button>
-        </div>
-        <div class="calendar__grid-wrap">
-          <div class="calendar__month" data-calendar-month="0"></div>
-          <div class="calendar__month" data-calendar-month="1"></div>
-        </div>
-      </div>
-
-      <!-- Flexible dates view -->
-      <div class="calendar__flexible" data-calendar-view="flexible" style="display:none">
-        <div class="calendar__nights-row">
-          <span class="calendar__nights-label">Number of Nights</span>
-          <div class="calendar__nights-stepper">
-            <button
-              class="calendar__stepper-btn"
-              type="button"
-              data-nights-dec
-              aria-label="Decrease nights"
-            >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M4 8h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
-                ></path>
-              </svg>
-            </button>
-            <span class="calendar__nights-value" data-nights-value>1</span>
-            <button
-              class="calendar__stepper-btn"
-              type="button"
-              data-nights-inc
-              aria-label="Increase nights"
-            >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path
-                  d="M8 4v8M4 8h8"
-                  stroke="currentColor"
-                  stroke-width="1.5"
-                  stroke-linecap="round"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
-        <div class="calendar__months-grid" data-months-grid></div>
-      </div>
-
-      <a
-        href="https://www.cloudbeds.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn btn--primary calendar__submit">View Rates</a
-      >
-    </div>
-  </div>
-</div>
-
-<!-- Detail overlays (one per residence) -->
+<!-- Detail overlays (one per project) -->
 {
   residences.map(({ data: r }) => (
     <div
@@ -276,20 +170,20 @@ const residences = (await getCollection('residences')).sort((a, b) => a.data.ord
           <h3 class="detail__title">{r.name}</h3>
           <p class="detail__description">{r.description}</p>
           <a
-            href="https://www.cloudbeds.com"
+            href={enquire(r.name)}
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--primary detail__rates-cta"
           >
-            View Rates
+            Enquire on WhatsApp
           </a>
         </div>
 
         <div class="detail__specs">
           <div class="detail__specs-col">
-            <h4 class="detail__specs-heading">Room Overview</h4>
+            <h4 class="detail__specs-heading">Overview</h4>
             <dl class="detail__specs-list">
-              {r.roomOverview.map((s) => (
+              {r.overview.map((s) => (
                 <div class="detail__spec-row">
                   <dt>{s.label}</dt>
                   <dd>{s.value}</dd>
@@ -298,9 +192,9 @@ const residences = (await getCollection('residences')).sort((a, b) => a.data.ord
             </dl>
           </div>
           <div class="detail__specs-col">
-            <h4 class="detail__specs-heading">Beds and Bedding</h4>
+            <h4 class="detail__specs-heading">Highlights</h4>
             <dl class="detail__specs-list">
-              {r.bedsAndBedding.map((s) => (
+              {r.highlights.map((s) => (
                 <div class="detail__spec-row">
                   <dt>{s.label}</dt>
                   <dd>{s.value}</dd>

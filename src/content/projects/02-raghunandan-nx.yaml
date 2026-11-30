@@ -1,0 +1,42 @@
+# Facts from the project brochure.
+order: 2
+name: "Raghunandan NX"
+heading: "A commercial hub in Mundra"
+slug: raghunandan-nx
+detail: "1.5 acres of road-facing retail and offices from 400 to 800 sq. ft."
+description: "A contemporary commercial hub on a 1.5-acre plot in Mundra. Road-facing retail across the ground and two upper floors, a double-height arrival lobby, offices from 400 to 800 sq. ft, ground parking and electric charging points."
+image: ../../assets/projects/raghunandan-2.webp
+alt: "Raghunandan NX, Mundra: corner facade at dusk"
+gallery:
+  - src: ../../assets/projects/raghunandan-1.webp
+    alt: "Raghunandan NX night elevation"
+  - src: ../../assets/projects/raghunandan-2.webp
+    alt: "Raghunandan NX corner facade"
+  - src: ../../assets/projects/raghunandan-3.webp
+    alt: "Raghunandan NX aerial view"
+  - src: ../../assets/projects/raghunandan-4.webp
+    alt: "Raghunandan NX retail frontage"
+  - src: ../../assets/projects/raghunandan-5.webp
+    alt: "Office with a view of the port"
+  - src: ../../assets/projects/raghunandan-6.webp
+    alt: "Raghunandan NX office corridor"
+overview:
+  - label: "Location"
+    value: "Mundra, Kutch"
+  - label: "Type"
+    value: "Commercial hub"
+  - label: "Land"
+    value: "1.5 acres"
+  - label: "Levels"
+    value: "G+2"
+  - label: "Offices"
+    value: "400 – 800 sq. ft"
+highlights:
+  - label: "Retail"
+    value: "Road-facing, G+2"
+  - label: "Arrival"
+    value: "Double-height lobby"
+  - label: "Parking"
+    value: "Ground"
+  - label: "EV charging"
+    value: "Available"

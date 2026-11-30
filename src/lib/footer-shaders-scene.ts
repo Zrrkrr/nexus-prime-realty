@@ -62,11 +62,11 @@ let videoTexNode: ReturnType<typeof texture> | null = null;
 let wordmarkTexNode: ReturnType<typeof texture> | null = null;
 
 const gradientFn = Fn(([sampleUV]: [Vec2Node]) => {
-  const cDeep = color(0xc94020);
-  const cOrange = color(0xef5d2a);
-  const cCoral = color(0xf0a080);
-  const cPeach = color(0xf0c4a8);
-  const cParchment = color(0xf9efe6);
+  const cDeep = color(0x0d1a4a);
+  const cOrange = color(0x1c39bb);
+  const cCoral = color(0x6a7fd6);
+  const cPeach = color(0xbcc6ee);
+  const cParchment = color(0xf6f4ef);
 
   const safeProgress = clamp(uProgress, float(0.001), float(1.0));
   const ripple = sin(sampleUV.x.mul(6.0).add(time.mul(0.3))).mul(0.03);
@@ -196,8 +196,8 @@ export async function buildScene(
   const geo = new THREE.PlaneGeometry(2, 2);
   const material = new THREE.MeshBasicNodeMaterial();
 
-  const shadowTint = color(0x5a2818);
-  const causticTint = color(0xfff4d8);
+  const shadowTint = color(0x0a1238);
+  const causticTint = color(0xf2dca0);
 
   const finalColorFn = Fn(() => {
     const baseUV = uv();
@@ -236,7 +236,7 @@ export async function buildScene(
 
     // Wordmark: sampled through refracted UVs → swims with the water
     const wmAlpha = wordmarkFn(refractedUV);
-    const wmColor = color(0x323032);
+    const wmColor = color(0x0f1a3d);
     const wmLit = wmColor.mul(diffuse);
     return mix(scene, wmLit, wmAlpha.mul(uWordmarkOpacity));
   });

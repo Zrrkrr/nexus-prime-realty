@@ -1,0 +1,36 @@
+# Facts shown in the project renders; confirm details with the client.
+order: 3
+name: "Shreeji Excelencia"
+heading: "A residential tower with a landscaped podium"
+slug: shreeji-excelencia
+detail: "A high-rise with a landscaped podium and a grand entrance plaza."
+description: "A residential high-rise with a landscaped podium, a grand entrance plaza and a lit crown that marks it on the skyline at night."
+image: ../../assets/projects/shreeji-1.webp
+alt: "Shreeji Excelencia: residential tower at night"
+gallery:
+  - src: ../../assets/projects/shreeji-1.webp
+    alt: "Shreeji Excelencia at night"
+  - src: ../../assets/projects/shreeji-2.webp
+    alt: "Landscaped podium"
+  - src: ../../assets/projects/shreeji-3.webp
+    alt: "Tower elevation"
+  - src: ../../assets/projects/shreeji-4.webp
+    alt: "Entrance plaza"
+  - src: ../../assets/projects/shreeji-5.webp
+    alt: "Twin towers"
+  - src: ../../assets/projects/shreeji-6.webp
+    alt: "Festive lighting"
+  - src: ../../assets/projects/shreeji-7.webp
+    alt: "Aerial view"
+  - src: ../../assets/projects/shreeji-8.webp
+    alt: "Construction progress"
+overview:
+  - label: "Type"
+    value: "Residential high-rise"
+  - label: "Podium"
+    value: "Landscaped"
+  - label: "Entrance"
+    value: "Grand plaza"
+highlights:
+  - label: "Photos"
+    value: "Renders and construction progress"

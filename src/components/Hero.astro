@@ -1,23 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 
-import heroImage from '../assets/images/hero-aerial-bay.jpg';
+import fallback from '../assets/projects/pantheon-2.webp';
 ---
 
 <section class="hero" id="hero" data-hero>
-  <div class="hero__image">
-    <Image
-      src={heroImage}
-      alt="Aerial view of Miami Beach coastline and Biscayne Bay"
-      widths={[768, 1280, 1920, 2560]}
-      sizes="100vw"
-      loading="eager"
-    />
+  <!-- Shown only if the 3D buildings can't run (no WebGL or the file failed to load) -->
+  <div class="hero__image hero__fallback">
+    <Image src={fallback} alt="Pantheon, Bhuj: night view of the facade" widths={[768, 1280]} sizes="100vw" loading="lazy" />
   </div>
+  <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
   <div class="hero__content" data-reveal>
-    <p class="hero__label">Edgewater, Miami</p>
-    <h1 class="hero__headline">
-      Aurea Residences — private waterfront living on Biscayne Bay, Miami.
-    </h1>
+    <p class="hero__label">Nexus Prime Realty</p>
+    <h1 class="hero__headline">Homes designed, finished and ready to move in.</h1>
   </div>
 </section>

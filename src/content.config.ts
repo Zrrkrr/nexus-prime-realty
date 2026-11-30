@@ -15,8 +15,10 @@ const neighbourhood = defineCollection({
     }),
 });
 
-const residences = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/residences' }),
+// Projects: one YAML file per project in src/content/projects (order = position on the page).
+// sample: true marks a placeholder project, shown with a "Sample" tag until it is replaced.
+const projects = defineCollection({
+  loader: glob({ pattern: '**/*.yaml', base: './src/content/projects' }),
   schema: ({ image }) =>
     z.object({
       order: z.number(),
@@ -25,26 +27,12 @@ const residences = defineCollection({
       slug: z.string(),
       detail: z.string(),
       description: z.string(),
+      sample: z.boolean().default(false),
       image: image(),
       alt: z.string(),
-      gallery: z.array(
-        z.object({
-          src: image(),
-          alt: z.string(),
-        }),
-      ),
-      roomOverview: z.array(
-        z.object({
-          label: z.string(),
-          value: z.string(),
-        }),
-      ),
-      bedsAndBedding: z.array(
-        z.object({
-          label: z.string(),
-          value: z.string(),
-        }),
-      ),
+      gallery: z.array(z.object({ src: image(), alt: z.string() })),
+      overview: z.array(z.object({ label: z.string(), value: z.string() })),
+      highlights: z.array(z.object({ label: z.string(), value: z.string() })),
     }),
 });
 
@@ -85,4 +73,4 @@ const pages = defineCollection({
     }),
 });
 
-export const collections = { neighbourhood, residences, lifestyle, pages };
+export const collections = { neighbourhood, projects, lifestyle, pages };

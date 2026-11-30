@@ -1,30 +1,38 @@
 ---
+import { getCollection } from 'astro:content';
 
+import { contact, site } from '@data/site';
+
+// Real projects only (samples are left out of the enquiry list)
+const projects = (await getCollection('projects'))
+  .filter((p) => !p.data.sample)
+  .sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section class="enquiry" id="enquire">
   <div class="enquiry__inner">
     <div class="enquiry__left">
       <div class="enquiry__left-top">
-        <p class="enquiry__eyebrow">Private Viewings</p>
-        <h2 class="enquiry__heading">Come and see the building.</h2>
+        <p class="enquiry__eyebrow">Site visits</p>
+        <h2 class="enquiry__heading">Come and see a finished home.</h2>
         <p class="enquiry__editorial">
-          Every residence is shown by appointment, in person, with the people who built it. We reply
-          within one business day.
+          Tell us what you are looking for and we will arrange a visit. Your details open in WhatsApp,
+          so you can send them in one tap.
         </p>
       </div>
       <address class="enquiry__address">
-        <span class="enquiry__address-name">Aurea Residences</span>
+        <span class="enquiry__address-name">{contact.address.name}</span>
         <span class="enquiry__address-street">
-          <span>3900 Biscayne Blvd</span>
+          <span>{contact.address.street}</span>
           <span class="enquiry__address-sep" aria-hidden="true">·</span>
-          <span>Edgewater, Miami FL</span>
+          <span>{contact.address.city}</span>
         </span>
+        <a class="enquiry__address-street link-underline" href={contact.phone.href}>{contact.phone.display}</a>
       </address>
     </div>
 
     <div class="enquiry__form-wrap enquiry__card">
-      <form class="enquiry__form" name="contact" action="/" method="post" netlify novalidate>
+      <form class="enquiry__form" name="contact" novalidate data-whatsapp={contact.whatsapp} data-site={site.name}>
         <div class="enquiry__fields">
           <div class="enquiry__field">
             <label for="enquiry-name" class="enquiry__label">Full name</label>
@@ -45,7 +53,7 @@
               id="enquiry-email"
               type="email"
               name="email"
-              required
+              
               class="enquiry__input"
               placeholder="james@example.com"
               autocomplete="email"
@@ -65,8 +73,8 @@
                   aria-expanded="false"
                   aria-label="Select country code"
                 >
-                  <span class="enquiry__phone-flag" data-phone-flag>🇺🇸</span>
-                  <span class="enquiry__phone-dialcode" data-phone-dialcode>+1</span>
+                  <span class="enquiry__phone-flag" data-phone-flag>🇮🇳</span>
+                  <span class="enquiry__phone-dialcode" data-phone-dialcode>+91</span>
                   <svg
                     width="12"
                     height="12"
@@ -79,7 +87,7 @@
                     aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg
                   >
                 </button>
-                <input type="hidden" name="phone_country" value="US" />
+                <input type="hidden" name="phone_country" value="IN" />
 
                 <div class="enquiry__phone-popover" data-phone-popover>
                   <div class="enquiry__phone-search-wrap">
@@ -120,9 +128,9 @@
             </div>
           </div>
 
-          <!-- Residence type dropdown -->
+          <!-- Project dropdown -->
           <div class="enquiry__field">
-            <label id="enquiry-residence-label" class="enquiry__label">Residence type</label>
+            <label id="enquiry-residence-label" class="enquiry__label">Project</label>
             <div class="enquiry__select" data-select aria-labelledby="enquiry-residence-label">
               <button
                 type="button"
@@ -132,7 +140,7 @@
                 aria-expanded="false"
               >
                 <span data-select-value class="enquiry__select-placeholder"
-                  >Select residence...</span
+                  >Select a project...</span
                 >
                 <svg
                   width="14"
@@ -148,45 +156,32 @@
               </button>
               <input type="hidden" name="residence" value="" />
               <ul class="enquiry__select-menu" data-select-menu role="listbox">
-                <li
-                  class="enquiry__select-option"
-                  data-value="3"
-                  role="option"
-                  aria-selected="false"
-                >
-                  <span class="enquiry__select-option-name">Three Bedroom</span>
-                  <span class="enquiry__select-option-meta">From 12th floor</span>
-                </li>
-                <li
-                  class="enquiry__select-option"
-                  data-value="4"
-                  role="option"
-                  aria-selected="false"
-                >
-                  <span class="enquiry__select-option-name">Four Bedroom</span>
-                  <span class="enquiry__select-option-meta">Upper floors</span>
-                </li>
-                <li
-                  class="enquiry__select-option"
-                  data-value="penthouse"
-                  role="option"
-                  aria-selected="false"
-                >
-                  <span class="enquiry__select-option-name">Penthouse</span>
-                  <span class="enquiry__select-option-meta">Full floor residences</span>
+                {
+                  projects.map(({ data: p }) => (
+                    <li class="enquiry__select-option" data-value={p.name} role="option" aria-selected="false">
+                      <span class="enquiry__select-option-name">{p.name}</span>
+                      <span class="enquiry__select-option-meta">{p.overview.find((o) => o.label === 'Location')?.value ?? p.overview[0]?.value}</span>
+                    </li>
+                  ))
+                }
+                <li class="enquiry__select-option" data-value="Not sure yet" role="option" aria-selected="false">
+                  <span class="enquiry__select-option-name">Not sure yet</span>
+                  <span class="enquiry__select-option-meta">Help me choose</span>
                 </li>
               </ul>
             </div>
           </div>
         </div>
 
-        <button type="submit" class="btn btn--primary enquiry__submit">Request a Viewing</button>
+        <p class="enquiry__error" data-enquiry-error aria-live="polite" hidden></p>
+        <button type="submit" class="btn btn--primary enquiry__submit">Send on WhatsApp</button>
       </form>
 
       <div class="enquiry__success" aria-live="polite">
-        <p class="enquiry__success-heading">We'll be in touch.</p>
+        <p class="enquiry__success-heading">WhatsApp is open.</p>
         <p class="enquiry__success-body">
-          One of us will write back within a business day to arrange a time that suits you.
+          Press send there and we will reply to arrange your visit. If WhatsApp did not open, call us
+          on <a class="link-underline" href={contact.phone.href}>{contact.phone.display}</a>.
         </p>
       </div>
     </div>
@@ -304,19 +299,28 @@
 
     const form = enquiry.querySelector<HTMLFormElement>('.enquiry__form')!;
     const wrap = enquiry.querySelector<HTMLElement>('.enquiry__form-wrap')!;
-    form.addEventListener('submit', async (e) => {
+    const errorEl = enquiry.querySelector<HTMLElement>('[data-enquiry-error]')!;
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      form.classList.add('is-submitting');
-      try {
-        const data = new FormData(form);
-        await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
-        });
-      } catch {
-        // fail silently — still show success to avoid user confusion
+      const data = new FormData(form);
+      const get = (k: string) => String(data.get(k) ?? '').trim();
+      const name = get('name'), email = get('email'), phone = get('phone'), project = get('residence');
+      const dial = enquiry.querySelector('[data-phone-dialcode]')?.textContent ?? '';
+      // Name and at least one way to reach them; say what to fix right next to the button
+      if (!name || (!email && !phone)) {
+        errorEl.textContent = !name ? 'Enter your name.' : 'Enter a phone number or an email so we can reply.';
+        errorEl.hidden = false;
+        return;
       }
+      errorEl.hidden = true;
+      const lines = [
+        `Hi ${form.dataset.site}, I'd like to arrange a site visit.`,
+        `Name: ${name}`,
+        phone && `Phone: ${dial} ${phone}`,
+        email && `Email: ${email}`,
+        project && `Project: ${project}`,
+      ].filter(Boolean);
+      window.open(`https://wa.me/${form.dataset.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
       wrap.classList.add('is-done');
     });
   }

@@ -294,7 +294,7 @@ async function rasterizeWordmark(
   };
 
   applyFont(fontSize);
-  const measured = ctx.measureText('AUREA');
+  const measured = ctx.measureText('NEXUS PRIME');
   const maxW = texW * 0.9;
   if (measured.width > maxW) {
     fontSize *= maxW / measured.width;
@@ -303,7 +303,7 @@ async function rasterizeWordmark(
 
   // Position: bottom of canvas, matching CSS bottom: -0.05em
   const y = texH - fontSize * 0.05;
-  ctx.fillText('AUREA', texW / 2, y);
+  ctx.fillText('NEXUS PRIME', texW / 2, y);
 
   return createImageBitmap(offscreen);
 }

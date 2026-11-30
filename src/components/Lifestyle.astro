@@ -5,12 +5,12 @@ import { getCollection } from 'astro:content';
 const slides = (await getCollection('lifestyle')).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<section class="lifestyle" id="lifestyle" data-reveal>
+<section class="lifestyle" id="interiors" data-reveal>
   <div class="lifestyle__header">
     <div class="lifestyle__header-left">
-      <p class="lifestyle__label">The Lifestyle</p>
+      <p class="lifestyle__label">Interiors</p>
       <h2 class="text-section-heading">
-        Aurea Residences includes a full wellness floor, rooftop pool, and private spa.
+        Kitchens, wardrobes, lighting and furniture, designed as one home.
       </h2>
     </div>
   </div>
@@ -40,16 +40,14 @@ const slides = (await getCollection('lifestyle')).sort((a, b) => a.data.order - 
   <div class="lifestyle__footer">
     <div class="lifestyle__copy">
       <p>
-        Aurea offers a cold plunge, infrared sauna, and rooftop lap pool within the building. Each
-        wellness space is available exclusively to residents — no booking windows, no queues, no
-        strangers. The bay beneath it sets the temperature.
+        Every home is finished before it is sold. Layout, materials and lighting are planned
+        together, then built by one team, so the rooms work as a whole from the day you move in.
       </p>
       <p>
-        The wellness floor runs from cold plunge to breathwork terrace. The spa is staffed by
-        therapists who know your name. The residents' lounge keeps one item on the schedule: sunset.
-        A building that returns the day to you, hour by hour.
+        Drag through the rooms above to see the finish. The photos here are samples until the
+        client's own finished homes are photographed.
       </p>
-      <a href="#lifestyle" class="btn btn--ghost lifestyle__cta">Step Inside the Lifestyle</a>
+      <a href="#enquire" class="btn btn--ghost lifestyle__cta">Book a site visit</a>
     </div>
   </div>
 </section>

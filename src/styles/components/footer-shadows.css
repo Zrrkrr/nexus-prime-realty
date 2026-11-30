@@ -16,11 +16,11 @@
   /* Static fallback when WebGPU shaders are skipped */
   background: linear-gradient(
     to bottom,
-    #f9efe6 0%,
-    #f0c4a8 30%,
-    #f0a080 55%,
-    #ef5d2a 80%,
-    #c94020 100%
+    #f6f4ef 0%,
+    #bcc6ee 30%,
+    #6a7fd6 55%,
+    #1c39bb 80%,
+    #0d1a4a 100%
   );
 }
 

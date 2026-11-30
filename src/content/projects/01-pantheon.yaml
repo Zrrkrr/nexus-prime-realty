@@ -1,0 +1,42 @@
+# Facts from the project brochure.
+order: 1
+name: "Pantheon"
+heading: "A commercial landmark in Bhuj"
+slug: pantheon
+detail: "2.5 acres of road-facing retail and offices from 400 to 1,250 sq. ft."
+description: "A contemporary commercial hub on a 2.5-acre plot in Bhuj, where Mirzapar Highway meets Airport Road. Road-facing retail across the ground and two upper floors, a double-height arrival lobby, offices from 400 to 1,250 sq. ft that can be joined into larger floor plates, basement and ground parking, and electric charging points."
+image: ../../assets/projects/pantheon-2.webp
+alt: "Pantheon, Bhuj: night view of the facade"
+gallery:
+  - src: ../../assets/projects/pantheon-1.webp
+    alt: "Pantheon street elevation"
+  - src: ../../assets/projects/pantheon-2.webp
+    alt: "Pantheon night facade"
+  - src: ../../assets/projects/pantheon-3.webp
+    alt: "Pantheon main entrance"
+  - src: ../../assets/projects/pantheon-4.webp
+    alt: "Pantheon glass-roofed atrium"
+  - src: ../../assets/projects/pantheon-5.webp
+    alt: "Pantheon office floors"
+overview:
+  - label: "Location"
+    value: "Bhuj, Kutch"
+  - label: "Type"
+    value: "Commercial hub"
+  - label: "Land"
+    value: "2.5 acres"
+  - label: "Levels"
+    value: "Basement + G+2"
+  - label: "Offices"
+    value: "400 – 1,250 sq. ft"
+highlights:
+  - label: "Retail"
+    value: "Road-facing, G+2"
+  - label: "Arrival"
+    value: "Double-height lobby"
+  - label: "Office plates"
+    value: "S, L and XL, can be joined"
+  - label: "Parking"
+    value: "Basement and ground"
+  - label: "EV charging"
+    value: "Available"

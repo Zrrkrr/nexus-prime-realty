@@ -1,38 +1,37 @@
-label: The Vision
+# "How we work" section. DRAFT COPY written from the brief (flats designed, finished and sold
+# ready to move in): confirm the wording with the client before launch.
+label: How we work
 towerBody: >-
-  52 waterfront residences on Biscayne Bay, Edgewater, Miami. A tower cut to
-  the shoreline, drawn from the morning light, set at the height a building
-  should sit when the water is the thing it answers to.
+  We take a flat, design and finish every room, and hand over a home that is
+  ready to live in.
 cardCopy:
   - >-
-    Aurea Residences delivers private waterfront homes in Edgewater, Miami —
-    three-bedroom, four-bedroom, and full-floor penthouse residences from the
-    12th to the 52nd floor, each with direct bay views and wraparound terraces.
+    Nexus Prime Realty works on the inside of a home. We take a flat, plan its
+    layout and interiors, and carry out the fit-out from start to finish.
   - >-
-    Twelve-foot ceilings. Floors that hold the warmth of the sun until evening.
-    Floor-to-ceiling glass opens every residence to the breeze off the water.
-    Each room is drawn around the view it was built to frame.
+    Flooring, kitchen, wardrobes, lighting and furniture are designed together,
+    so the finished home reads as one piece rather than a list of upgrades.
   - >-
-    The terrace is where the thinking happens. The bay is how you tell the
-    time. The day ends with the pool level with the horizon, and nothing
-    between you and the sky.
+    You see the finished home, not a floor plan. Visit, walk through every
+    room, and move in once the paperwork is done.
 cta:
-  label: Schedule a Private Viewing
+  label: Book a site visit
   href: '#enquire'
 images:
   tower:
-    src: ../../assets/images/vision-tower-street.jpg
-    alt: Glass tower rising above palm-lined Edgewater street
+    src: ../../assets/projects/shreeji-1.webp
+    alt: Shreeji Excelencia residential tower at night
   interior:
-    src: ../../assets/images/lifestyle-beach-tower.jpg
-    alt: Beach path with Miami tower and lifeguard stand at South Beach
+    # PLACEHOLDER interior photo from the template: replace with one of the client's finished homes
+    src: ../../assets/images/res-4b-living-room.jpg
+    alt: Finished living room with warm light
   entrance:
-    src: ../../assets/images/res-3b-pool-terrace.jpg
-    alt: Palm trees framed by the building overhangs
+    src: ../../assets/projects/pantheon-3.webp
+    alt: Pantheon main entrance at dusk
   bay:
-    src: ../../assets/images/res-3b-bay-towers.jpg
-    alt: Bay view framed between two residential towers
+    src: ../../assets/projects/raghunandan-1.webp
+    alt: Raghunandan NX at night
 captions:
   towerNumber: (1)
-  interiorMuted: A residence kept like a private hotel.
+  interiorMuted: Every room designed together.
   interiorNumber: (2)

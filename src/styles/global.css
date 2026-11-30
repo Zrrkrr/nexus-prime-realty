@@ -23,7 +23,6 @@
 @import './components/site-footer.css' layer(components);
 @import './components/enquiry.css' layer(components);
 @import './components/overlay.css' layer(components);
-@import './components/calendar.css' layer(components);
 @import './components/detail.css' layer(components);
 @import './components/card.css' layer(components);
 

@@ -56,18 +56,30 @@
 
 .nav-pill--cta {
   padding-inline: clamp(8px, 1vw + 4px, 16px);
-  background: var(--color-black);
-  color: var(--color-background);
+  background: var(--color-accent);
+  color: var(--color-white);
   font-weight: 400;
   border-radius: var(--radius-md);
-  border-color: var(--color-black);
+  border-color: var(--color-accent);
 }
 
 @media (hover: hover) {
   .nav-pill--cta:hover {
-    background: oklch(from var(--color-black) calc(l + 0.08) c h);
-    border-color: oklch(from var(--color-black) calc(l + 0.08) c h);
+    background: oklch(from var(--color-accent) calc(l - 0.08) c h);
+    border-color: oklch(from var(--color-accent) calc(l - 0.08) c h);
   }
+}
+
+/* Brand mark beside the wordmark, ringed in the logo's gold */
+.nav-pill--wordmark {
+  gap: clamp(8px, 0.8vw, 12px);
+}
+.nav-wordmark__mark {
+  width: clamp(24px, 1.6vw + 8px, 32px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-gold) 70%, transparent);
 }
 
 .menu-panel {

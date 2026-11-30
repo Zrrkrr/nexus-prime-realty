@@ -2,6 +2,7 @@
 import Footer from '@components/Footer.astro';
 import Nav from '@components/Nav.astro';
 import SEO from '@components/seo/Head.astro';
+import { contact, site } from '@data/site';
 import '@styles/fonts.css';
 import '@styles/global.css';
 
@@ -10,8 +11,7 @@ export interface Props {
   description?: string;
 }
 
-const { title, description = 'Aurea Residences — Waterfront living in Edgewater, Miami' } =
-  Astro.props;
+const { title, description = site.description } = Astro.props;
 ---
 
 <!doctype html>
@@ -19,19 +19,9 @@ const { title, description = 'Aurea Residences — Waterfront living in Edgewate
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/favicon.svg"
-      media="(prefers-color-scheme: light)"
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/favicon-dark.svg"
-      media="(prefers-color-scheme: dark)"
-    />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+    <link rel="icon" type="image/webp" href="/logo-small.webp" />
+    <link rel="apple-touch-icon" href="/logo-small.webp" />
+    <meta name="theme-color" content="#f6f4ef" />
     <link
       rel="preload"
       href="/fonts/CormorantGaramond-Light.woff2"
@@ -57,65 +47,19 @@ const { title, description = 'Aurea Residences — Waterfront living in Edgewate
       type="application/ld+json"
       set:html={JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'ApartmentComplex',
-        name: 'Aurea Residences',
-        description:
-          'Private waterfront residences on Biscayne Bay in Edgewater, Miami. Three-bedroom, four-bedroom, and full-floor penthouse homes from the 12th to 52nd floor.',
-        url: 'https://aurearesidences.com',
-        image: 'https://aurearesidences.com/og.jpg',
+        '@type': 'RealEstateAgent',
+        name: site.name,
+        description: site.description,
+        url: site.url,
+        image: new URL(site.ogImage, site.url).href,
+        logo: new URL('/logo.webp', site.url).href,
+        telephone: contact.phone.href.replace('tel:', ''),
         address: {
           '@type': 'PostalAddress',
-          streetAddress: '3900 Biscayne Blvd',
-          addressLocality: 'Miami',
-          addressRegion: 'FL',
-          postalCode: '33137',
-          addressCountry: 'US',
+          streetAddress: contact.address.street,
+          addressLocality: contact.address.city,
+          addressCountry: 'IN',
         },
-        geo: {
-          '@type': 'GeoCoordinates',
-          latitude: 25.8,
-          longitude: -80.186,
-        },
-        telephone: '+13055550180',
-        numberOfRooms: 52,
-        amenityFeature: [
-          { '@type': 'LocationFeatureSpecification', name: 'Infinity pool', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Wellness floor', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Cold plunge', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Infrared sauna', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Breathwork terrace', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Residents lounge', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Spa', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Private lift', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Wraparound terrace', value: true },
-          { '@type': 'LocationFeatureSpecification', name: 'Bay views', value: true },
-        ],
-        containsPlace: [
-          {
-            '@type': 'Apartment',
-            name: 'Three Bedroom Residence',
-            numberOfRooms: 3,
-            floorSize: { '@type': 'QuantitativeValue', value: 1950, unitCode: 'FTK' },
-            numberOfBathroomsTotal: 3.5,
-            floorLevel: '12–28',
-          },
-          {
-            '@type': 'Apartment',
-            name: 'Four Bedroom Corner Residence',
-            numberOfRooms: 4,
-            floorSize: { '@type': 'QuantitativeValue', value: 2750, unitCode: 'FTK' },
-            numberOfBathroomsTotal: 4.5,
-            floorLevel: '18–38',
-          },
-          {
-            '@type': 'Apartment',
-            name: 'Penthouse',
-            numberOfRooms: 5,
-            floorSize: { '@type': 'QuantitativeValue', value: 4200, unitCode: 'FTK' },
-            numberOfBathroomsTotal: 6.5,
-            floorLevel: '48–52',
-          },
-        ],
       })}
     />
 

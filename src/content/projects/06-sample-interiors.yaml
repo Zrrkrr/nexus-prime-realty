@@ -1,0 +1,25 @@
+# Placeholder project: swap the photos and text for a real one, then remove "sample: true".
+order: 6
+name: "Sample interiors"
+heading: "Every room designed together"
+slug: sample-interiors
+detail: "Sample project: placeholder photos, to be replaced with a real interior."
+description: "Sample project. These photos and this text are placeholders that show how an interior fit-out will be presented. Replace them with one of your own interiors."
+sample: true
+image: ../../assets/images/vision-interior.png
+alt: "Sample: living room with warm light"
+gallery:
+  - src: ../../assets/images/vision-interior.png
+    alt: "Sample: living room"
+  - src: ../../assets/images/res-3b-dining-kitchen.jpg
+    alt: "Sample: dining and kitchen"
+  - src: ../../assets/images/res-ph-spa-interior.jpg
+    alt: "Sample: bathroom"
+overview:
+  - label: "Type"
+    value: "Sample"
+  - label: "Status"
+    value: "Placeholder"
+highlights:
+  - label: "Photos"
+    value: "Placeholder"

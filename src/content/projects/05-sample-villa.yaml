@@ -1,0 +1,27 @@
+# Placeholder project: swap the photos and text for a real one, then remove "sample: true".
+order: 5
+name: "Sample villa"
+heading: "A finished home, ready to move in"
+slug: sample-villa
+detail: "Sample project: placeholder photos, to be replaced with a real home."
+description: "Sample project. These photos and this text are placeholders that show how a finished home will be presented, room by room. Replace them with one of your own homes."
+sample: true
+image: ../../assets/images/res-ph-curved-balcony.jpg
+alt: "Sample: terrace with a curved balcony"
+gallery:
+  - src: ../../assets/images/res-ph-curved-balcony.jpg
+    alt: "Sample: terrace"
+  - src: ../../assets/images/res-4b-living-room.jpg
+    alt: "Sample: living room"
+  - src: ../../assets/images/res-4b-kitchen-island.jpg
+    alt: "Sample: kitchen"
+  - src: ../../assets/images/res-ph-pool-sunset.png
+    alt: "Sample: pool at sunset"
+overview:
+  - label: "Type"
+    value: "Sample"
+  - label: "Status"
+    value: "Placeholder"
+highlights:
+  - label: "Photos"
+    value: "Placeholder"

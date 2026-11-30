@@ -487,3 +487,10 @@
     margin-top: var(--space-element);
   }
 }
+
+/* Inline message when name or contact details are missing */
+.enquiry__error {
+  margin-bottom: var(--space-gap);
+  color: #b42318;
+  font-size: var(--text-sm);
+}
