@@ -1,10 +1,11 @@
-# Builds the Astro site on every push to main and publishes the finished files to the `deploy` branch.
-# Hostinger deploys the `deploy` branch into public_html, so a push to main goes live in about a minute.
+# Builds the Astro site on every push to the source branch (aurea-redesign) and publishes the finished files to `main`.
+# Hostinger auto-deploys `main` into public_html, so a push to the source branch goes live in about a minute.
+# `main` holds build output only: never commit to it by hand. The old static site is kept at the tag `old-static-site`.
 name: Build and publish
 
 on:
   push:
-    branches: [main]
+    branches: [aurea-redesign]
   workflow_dispatch:
 
 permissions:
@@ -25,10 +26,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Publish dist/ to the deploy branch
+      - name: Publish dist/ to main
         run: |
           cd dist
-          git init -q -b deploy
+          git init -q -b main
           git add -A
           git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -q -m "Build of ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" main
