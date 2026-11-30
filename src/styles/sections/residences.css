@@ -1,0 +1,29 @@
+.residences {
+  background: var(--color-background);
+  padding: var(--space-section) var(--space-edge);
+  margin-top: var(--space-section);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+.residences__label {
+  text-align: center;
+}
+
+.residences__heading {
+  text-align: center;
+  margin-top: 1rem;
+  margin-bottom: var(--space-block);
+}
+
+.residences__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 4px;
+}
+
+@media (max-width: 599px) {
+  .residences__grid {
+    gap: 2.5rem;
+  }
+}

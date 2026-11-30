@@ -6,16 +6,25 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro"
   },
   "dependencies": {
     "astro": "^6.4.8",
-    "three": "^0.170.0"
+    "@astrojs/sitemap": "^3.6.0",
+    "gsap": "^3.14.2",
+    "lenis": "^1.2.3",
+    "three": "^0.183.2"
   },
   "engines": {
     "node": ">=22.12.0"
   },
   "overrides": {
     "vite": "^7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/three": "^0.183.1",
+    "typescript": "^5.8.3"
   }
 }

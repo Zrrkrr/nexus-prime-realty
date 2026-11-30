@@ -1,0 +1,144 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+
+const items = (await getCollection('neighbourhood'))
+  .slice()
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<section class="neighbourhood" id="neighbourhood" data-neighbourhood>
+  <div class="neighbourhood__container">
+    <div class="neighbourhood__intro">
+      <div class="neighbourhood__intro-head">
+        <p class="neighbourhood__label">The Neighbourhood</p>
+        <h2 class="neighbourhood__heading text-section-heading">
+          Edgewater sits between Wynwood, the Design District, and Biscayne Bay.
+        </h2>
+      </div>
+    </div>
+
+    <!-- Desktop tabs -->
+    <div class="neighbourhood__tabs" role="tablist">
+      {
+        items.map((item, i) => (
+          <button
+            class:list={['neighbourhood__tab', { 'is-active': i === 0 }]}
+            role="tab"
+            type="button"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-controls={`panel-${item.id}`}
+            data-neighbourhood-tab={item.id}
+            data-layout={item.data.layout}
+          >
+            {item.data.label}
+          </button>
+        ))
+      }
+      <div class="neighbourhood__indicator" data-neighbourhood-indicator></div>
+    </div>
+
+    <!-- Desktop content grid -->
+    <div class="neighbourhood__content" role="tabpanel" data-layout="a">
+      <div class="neighbourhood__media">
+        {
+          items.map((item, i) => (
+            <div
+              class:list={['neighbourhood__image', { 'is-active': i === 0 }]}
+              data-neighbourhood-image={item.id}
+            >
+              <Image
+                src={item.data.image}
+                alt={item.data.alt}
+                widths={[400, 600, 800]}
+                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 45vw, 35vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+              />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="neighbourhood__text">
+        {
+          items.map((item, i) => (
+            <div
+              class:list={['neighbourhood__text-panel', { 'is-active': i === 0 }]}
+              data-neighbourhood-text={item.id}
+            >
+              {item.data.description ? (
+                <p class="neighbourhood__body">{item.data.description}</p>
+              ) : null}
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="neighbourhood__map">
+        {
+          items.map((item, i) => (
+            <div
+              class:list={['neighbourhood__map-panel', { 'is-active': i === 0 }]}
+              data-neighbourhood-map={item.id}
+            >
+              <iframe
+                data-src={item.data.mapEmbed}
+                title={`Map of ${item.data.label}`}
+                loading="lazy"
+                allowfullscreen=""
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Mobile accordion -->
+    <div class="neighbourhood__accordion">
+      {
+        items.map((item, i) => (
+          <div
+            class:list={['neighbourhood__item', { 'is-active': i === 0 }]}
+            data-neighbourhood-item={item.id}
+          >
+            <button class="neighbourhood__line" type="button">
+              <span class="neighbourhood__line-text">{item.data.label}</span>
+              <svg
+                class="neighbourhood__line-chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 7.5L10 12.5L15 7.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <div class="neighbourhood__inline-content" data-neighbourhood-inline={item.id}>
+              <div class="neighbourhood__inline-image">
+                <Image
+                  src={item.data.image}
+                  alt={item.data.alt}
+                  widths={[400, 600]}
+                  sizes="(max-width: 767px) 95vw"
+                  format="webp"
+                  quality={80}
+                  loading="lazy"
+                />
+              </div>
+              <p class="neighbourhood__inline-body">{item.data.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
