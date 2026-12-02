@@ -441,6 +441,7 @@ export function initTowerExplorer() {
     function enterFlat(k) {
       if (mode !== 'floor') return;
       setMode('moving'); flat = flats[k];
+      loadPhotos(photos[0]);                                                   // the flight takes 2.4 s: time to fetch the photos
       $('[data-inside-title]').textContent = `Floor ${chosen} · Home ${NAMES[k]}`;
       roomsEl.innerHTML = flat.L.rooms.map((r, j) => `<button type="button" class="explorer__room-btn" data-room="${j}">${r.short}</button>`).join('');
       detail.updateMatrixWorld(true);
@@ -475,16 +476,21 @@ export function initTowerExplorer() {
       if (!instant) photos.find(p => p.dataset.photo === id)?.animate([{ transform: 'scale(1.05)' }, { transform: 'none' }], { duration: D(1.2) * 1000, easing: 'cubic-bezier(.19,1,.22,1)' });
       section.querySelectorAll('[data-go-photo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.goPhoto === id)));
     }
-    // time of day: cool light in the morning, golden at dusk, night falls after 7 pm (illustrative)
+    // time of day: each room has four photos (morning, afternoon, evening, night) taken at these hours. The slider
+    // crossfades between the two nearest: the earlier one fully on, the later one fading in on top of it.
+    const AT = [8, 13, 18, 21];
+    function loadPhotos(first) {                                               // first: the room shown on landing, loaded first
+      [first, ...photos.filter(p => p !== first)].forEach(p => p.querySelectorAll('img[data-src]').forEach(img => {
+        img.onerror = () => { img.onerror = null; img.src = img.dataset.fallback; };   // no photo for this time yet: the room's one photo
+        img.src = img.dataset.src; img.removeAttribute('data-src');
+      }));
+    }
     const NOTES = [[9.5, 'Morning sun from the east fills the living room.'], [16, 'Bright, even daylight through the full-height glass.'],
       [19, 'Golden hour over the Bhuj skyline.'], [24, 'Lamps on, the city lit up beyond the balcony.']];
     function setTime(min) {
-      const h = min / 60, band = (c, w) => clamp(1 - Math.abs(h - c) / w);
-      const cool = band(7, 2.5), warm = band(18, 2), night = clamp((h - 19) / 2.5);
-      roomView.querySelector('[data-light="cool"]').style.opacity = cool * .4;
-      roomView.querySelector('[data-light="warm"]').style.opacity = warm * .6;
-      roomView.querySelector('[data-light="night"]').style.opacity = night * .62;
-      photos.forEach(p => p.style.filter = `brightness(${1 - night * .35 + cool * .04}) saturate(${1 + warm * .15 - night * .2})`);
+      const h = min / 60, i = clamp(AT.findLastIndex(a => a <= h), 0, AT.length - 2);
+      const t = clamp((h - AT[i]) / (AT[i + 1] - AT[i]));                      // 0 at photo i, 1 at photo i + 1
+      photos.forEach(p => p.querySelectorAll('img').forEach((img, j) => img.style.opacity = j === i ? 1 : j === i + 1 ? t : 0));
       const hh = Math.floor(h), mm = String(Math.round(min % 60)).padStart(2, '0');
       $('[data-time]').textContent = `${((hh + 11) % 12) + 1}:${mm} ${hh < 12 ? 'am' : 'pm'}`;
       $('[data-time-note]').textContent = NOTES.find(([upto]) => h < upto)[1];

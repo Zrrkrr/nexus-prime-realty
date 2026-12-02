@@ -8,6 +8,9 @@ const ROOMS = [
   { id: 'kitchen', name: 'Kitchen & dining' },
   { id: 'master', name: 'Master bedroom' },
 ];
+// Each room is photographed at four times of day; the slider crossfades between the two nearest (tower-explorer.js).
+// Files: /rooms/<room>-<time>.webp; a missing one falls back to /rooms/<room>.webp. They load only when a visitor enters a home.
+const TIMES = ['morning', 'afternoon', 'evening', 'night'];
 ---
 
 <script is:inline>document.documentElement.classList.add('is-splash');</script>
@@ -53,18 +56,16 @@ const ROOMS = [
     <div class="explorer__labels" data-ui="floor" data-labels role="group" aria-label="Homes on this floor"></div>
     <p class="explorer__tip explorer__tip--bottom" data-ui="floor">Tap a home to step inside · drag to turn · Esc to go back</p>
 
-    <!-- inside a flat: a photoreal room (artist's impression) with a time-of-day slider. The 3D flight lands in the
-         room, then the photo fades in with a slow push-in; the light layers recolour it from morning to night. -->
+    <!-- inside a flat: a photoreal room (artist's impression) at four times of day, blended by the time slider.
+         The photo fades in as the 3D flight lands, then slowly pushes in. -->
     <div class="explorer__room" data-room-view aria-hidden="true">
       {ROOMS.map((r, i) => (
         <div class={`explorer__photo${i === 0 ? ' is-shown' : ''}`} data-photo={r.id}>
-          <img src={`/rooms/${r.id}-1376.webp`} srcset={`/rooms/${r.id}-960.webp 960w, /rooms/${r.id}-1376.webp 1376w`} sizes="100vw"
-               alt={`Artist's impression: the ${r.name.toLowerCase()}`} loading="lazy" decoding="async" />
+          {TIMES.map((t, j) => (
+            <img data-src={`/rooms/${r.id}-${t}.webp`} data-fallback={`/rooms/${r.id}.webp`} alt={j === 0 ? `Artist's impression: the ${r.name.toLowerCase()}` : ''} decoding="async" />
+          ))}
         </div>
       ))}
-      <div class="explorer__light explorer__light--cool" data-light="cool"></div>
-      <div class="explorer__light explorer__light--warm" data-light="warm"></div>
-      <div class="explorer__light explorer__light--night" data-light="night"></div>
     </div>
     <div class="explorer__home" data-ui="flat">
       <button type="button" class="explorer__back" data-exit-flat>&larr; Back to floor</button>

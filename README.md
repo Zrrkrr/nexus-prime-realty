@@ -77,7 +77,7 @@ aurea-redesign (source)  ──push──▶  GitHub Action builds  ──▶  m
 
 ## The 3D front page
 
-The tower, side buildings, trees, palms and far skyline are Sketchfab models (CC BY 4.0, credited in the footer from [`src/data/credits.ts`](src/data/credits.ts)), Draco-compressed in `public/models/` and decoded with `public/draco/`. The tower model is sliced into storeys at the heights in `CUTS`. Roads, traffic and the flat shells are still generated in code. The in-flat room photos are in `public/rooms/`.
+The tower, side buildings, trees, palms and far skyline are Sketchfab models (CC BY 4.0, credited in the footer from [`src/data/credits.ts`](src/data/credits.ts)), Draco-compressed in `public/models/` and decoded with `public/draco/`. The tower model is sliced into storeys at the heights in `CUTS`. Roads, traffic and the flat shells are still generated in code. The in-flat room photos are in `public/rooms/`: `<room>-<time>.webp` for morning, afternoon, evening and night, which the slider crossfades, and `<room>.webp`, shown for any time that has no photo yet. To add them, put `<room>-<time>.png` files (rooms `living`, `kitchen`, `master`) in a folder and run `python3 scripts/rooms.py <folder>`; it writes them at 1376 x 768 as WebP.
 
 | File | Responsibility |
 | --- | --- |
