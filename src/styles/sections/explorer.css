@@ -47,17 +47,19 @@ html.is-splash .header, html.explorer-open .header { visibility: hidden; }
 
 /* ---- building view */
 .explorer__intro {
-  position: absolute; top: clamp(5.5rem, 12vh, 8rem); left: clamp(1rem, 4vw, 4rem);
-  width: max-content; max-width: min(27rem, calc(100% - 2rem)); pointer-events: none;
-  padding: clamp(1rem, 2vw, 1.5rem); border-radius: var(--radius-2xl);
-  background: color-mix(in srgb, var(--color-background) 86%, transparent); backdrop-filter: blur(14px);
-  border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
-  box-shadow: 0 20px 50px color-mix(in srgb, var(--color-black) 18%, transparent);
+  position: absolute; top: 50%; translate: 0 -50%; left: clamp(1rem, 4vw, 4rem);   /* mid-left, away from the navbar's logo */
+  width: max-content; max-width: min(27rem, calc(100% - 2rem)); pointer-events: none; z-index: 2;
+  text-shadow: 0 2px 18px rgb(5 9 28 / .55);                                   /* no box: the brand sits on the scene */
+}
+/* a soft navy fade from the left edge keeps the brand readable over the sky without a panel */
+.explorer[data-mode='tower'] .explorer__stage::after {
+  content: ''; position: absolute; inset: 0 auto 0 0; width: min(46rem, 70%); z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, rgb(10 17 48 / .78), rgb(10 17 48 / .45) 45%, transparent);
 }
 .explorer__label, .explorer__tip, .explorer__flat-status {
   font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
 }
-.explorer__label { color: var(--color-accent); }
+.explorer__label { color: var(--color-gold-light); }
 .explorer__brand { display: flex; align-items: center; gap: clamp(0.75rem, 1.5vw, 1.25rem); }
 .explorer__logo {
   width: clamp(64px, 5vw + 32px, 104px); height: auto; aspect-ratio: 1; border-radius: 50%; flex: none;
@@ -65,8 +67,7 @@ html.is-splash .header, html.explorer-open .header { visibility: hidden; }
 }
 .explorer__name {
   font-family: var(--font-display); font-weight: 500; font-size: clamp(1.9rem, 2.4vw + 0.8rem, 3.4rem);
-  line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent);
-  text-shadow: 0 1px 0 color-mix(in srgb, var(--color-background) 70%, transparent);
+  line-height: 0.9; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-gold-light);
 }
 .explorer__name span {
   display: block; margin-top: 0.45rem; font-family: var(--font-body); font-weight: 500;
@@ -78,6 +79,9 @@ html.is-splash .header, html.explorer-open .header { visibility: hidden; }
 }
 .explorer__note { margin-top: 0.9rem; font-size: var(--text-xs); color: var(--ink-60); max-width: 22rem; }
 
+/* The floor card is hidden: floors are picked on the tower itself. It stays in the page for keyboard users and
+   appears only when one of its buttons has keyboard focus. */
+.explorer__card:not(:focus-within) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; border: 0; }
 .explorer__card {
   position: absolute; right: clamp(1rem, 4vw, 4rem); bottom: clamp(1rem, 6vh, 4rem);
   display: grid; gap: 0.75rem; justify-items: start; width: min(18rem, calc(100% - 2rem));
@@ -87,12 +91,12 @@ html.is-splash .header, html.explorer-open .header { visibility: hidden; }
 }
 .explorer__floor { display: flex; align-items: center; gap: 1rem; }
 .explorer__floor p { display: flex; align-items: baseline; gap: 0.5rem; }
-.explorer__floor-num { font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1; color: var(--color-accent); min-width: 2ch; }
+.explorer__floor-num { font-family: var(--font-display); font-size: var(--text-4xl); line-height: 1; color: var(--color-gold-light); min-width: 2ch; }
 .explorer__step {
   width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--ink-20);
   background: transparent; color: var(--color-black); font-size: 1.1rem; cursor: pointer;
 }
-.explorer__step:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.explorer__step:hover { border-color: var(--color-gold); color: var(--color-gold-light); }
 .explorer__avail { font-size: var(--text-sm); }
 .explorer__tip { color: var(--ink-55); font-size: 0.65rem; }
 
@@ -140,7 +144,8 @@ html.is-splash .header, html.explorer-open .header { visibility: hidden; }
 .explorer__rooms { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
 
 @media (max-width: 640px) {
-  .explorer__intro { top: 4.75rem; left: .75rem; right: .75rem; }
+  .explorer__intro { top: auto; translate: none; bottom: 1.5rem; left: .75rem; right: .75rem; }   /* phones: below the tower */
+  .explorer[data-mode='tower'] .explorer__stage::after { display: none; }   /* no left fade on phones */
   .explorer__note { display: none; }
   .explorer__card { left: 1rem; right: 1rem; width: auto; bottom: 1rem; grid-template-columns: 1fr auto; align-items: center; }
   .explorer__card .explorer__avail, .explorer__card .explorer__tip { grid-column: 1 / -1; }
@@ -155,3 +160,39 @@ html.is-splash .header, html.explorer-open .header { visibility: hidden; }
   .splash img { animation: none; }
   .splash { transition-duration: 0.2s; transition-delay: 0s; }
 }
+
+/* ---- inside a flat: photoreal room + time of day (after the reference reel) */
+.explorer__room { position: absolute; inset: 0; z-index: 1; overflow: hidden; visibility: hidden; opacity: 0; background: #05091c; }
+.explorer__room.is-on { visibility: visible; }
+.explorer__photo { position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease-premium); }
+.explorer__photo.is-shown { opacity: 1; }
+.explorer__photo img { width: 100%; height: 100%; object-fit: cover; animation: explorer-drift 26s ease-in-out infinite alternate; }
+@keyframes explorer-drift { from { transform: scale(1.02); } to { transform: scale(1.09) translate(-1.2%, -.6%); } }   /* slow camera push */
+.explorer__light { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s linear; }
+.explorer__light--cool { background: #9cc2ff; mix-blend-mode: soft-light; }
+.explorer__light--warm { background: linear-gradient(100deg, #ff9a3c, #ffb070 60%, #ffd29a); mix-blend-mode: soft-light; }
+.explorer__light--night { background: radial-gradient(ellipse at 55% 45%, #1a2558 0%, #070c2a 75%); mix-blend-mode: multiply; }
+
+.explorer__home {
+  position: absolute; z-index: 2; left: clamp(1rem, 4vw, 4rem); top: 50%; translate: 0 -50%;
+  width: min(21rem, calc(100% - 2rem)); display: grid; gap: .55rem; justify-items: start;
+  padding: clamp(1.1rem, 2vw, 1.6rem); border-radius: var(--radius-2xl);
+  background: color-mix(in srgb, var(--color-background) 70%, transparent); backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 35%, transparent); box-shadow: 0 30px 60px rgb(0 0 0 / .35);
+}
+.explorer__back { background: none; border: 0; padding: 0; cursor: pointer; color: var(--color-gold-light); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; }
+.explorer__home-title { font-family: var(--font-display); font-weight: 400; font-size: var(--text-3xl); line-height: 1; }
+.explorer__home-meta { font-size: var(--text-xs); color: var(--ink-60); }
+.explorer__home .explorer__label { margin-top: .5rem; font-size: .65rem; }
+.explorer__time { font-family: var(--font-display); font-size: clamp(2.2rem, 3vw + 1rem, 3rem); line-height: 1; color: var(--color-gold-light); font-variant-numeric: tabular-nums; }
+.explorer__slider { width: 100%; accent-color: var(--color-gold); cursor: grab; }
+.explorer__time-note { font-size: var(--text-xs); color: var(--ink-70); min-height: 2.4em; }
+.explorer__photos { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .25rem; }
+.explorer__book { margin-top: .4rem; }
+@media (max-width: 640px) {
+  .explorer__home { top: auto; translate: none; bottom: .75rem; left: .75rem; right: .75rem; width: auto; padding: 1rem; gap: .4rem; }
+  .explorer__home-title { font-size: var(--text-2xl); }
+  .explorer__home .explorer__label, .explorer__home-meta { display: none; }
+  .explorer__time { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .explorer__photo img { animation: none; } }

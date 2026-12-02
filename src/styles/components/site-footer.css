@@ -10,11 +10,11 @@
      Mirrors shader palette (bottom → top): deep → orange → coral → peach → parchment. */
   background: linear-gradient(
     to top,
-    #c94020 0%,
+    #05091c 0%,
     #1c39bb 30%,
-    #f0a080 55%,
-    #f0c4a8 75%,
-    #f6f4ef 100%
+    #b8923f 55%,
+    #3a2f1c 75%,
+    #0a1130 100%
   );
 }
 

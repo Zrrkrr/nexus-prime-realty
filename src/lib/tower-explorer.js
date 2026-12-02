@@ -1,5 +1,5 @@
 // The front page: a logo splash, then a 20-floor tower assembles itself in a living city. Hover or tap a floor and
-// enter it: the floors above lift away, that floor's facade sinks and its four furnished flats rise as a cut-away
+// enter it: the floors above lift away, that floor's facade sinks and its two empty flats rise as a cut-away
 // model while the camera glides down. Tap a flat and the camera flies in to eye level and the ceiling fades in; from
 // there drag to look, tap the floor to walk, jump between rooms, switch interior styles or see how it is built.
 // Every change of view is one continuous camera move in one scene, never a cut. Layouts are illustrative.
@@ -7,10 +7,13 @@
 // No WebGL: a project photo and the headline. Touch devices: no shadows and a lower pixel ratio.
 import gsap from 'gsap';
 import { getLenis } from './lenis';
-import { buildEnvironment, furnish, makeKit, makeTextures } from './tower-models.js';
+import { buildEnvironment, makeKit, makeTextures } from './tower-models.js';
 
-const FLOORS = 20, NAMES = ['A', 'B', 'C', 'D'];
-const H = 2.9, FH = 3.3, EYE = 1.6, CS = .5, T = .12, CORE = 4, BASE = 5;   // metres
+// The tower is a Sketchfab model (see /models, credits in the footer): 12 storeys sliced at these heights (metres),
+// a 14.4 x 23.2 m footprint, two homes per floor back to back around the core.
+const FLOORS = 12, NAMES = ['A', 'B'];
+const CUTS = [0.97, 3.81, 7.11, 10.39, 13.69, 16.97, 20.27, 23.57, 26.87, 30.15, 33.45, 36.75, 39.65], TOWER_H = 42.5;
+const H = 2.9, EYE = 1.6, CS = .5, T = .12;   // metres
 
 // Rooms in metres (x across, z deep, balcony at negative z). Kitchens are open to the living room; doors are listed.
 const LAYOUTS = {
@@ -36,7 +39,7 @@ const LAYOUTS = {
       { id: 'balcony', name: 'Balcony', short: 'Balcony', x: 0, z: -2, w: 6, d: 2 },
     ] },
 };
-const LAYOUT_OF = ['big', 'small', 'small', 'big'];                     // corner flats A and D are the larger ones
+const LAYOUT_OF = ['big', 'big'];                                       // both homes on a floor are the 2 BHK + Study
 // Where to stand in each room and what to look at (room-local metres), clear of the furniture
 const VIEW = {
   living: r => [[r.w / 2, .7], [r.w / 2, r.d]], kitchen: r => [[r.w * .22, .8], [r.w - .3, r.d * .7]],
@@ -93,11 +96,11 @@ export function wallRuns(L, P) {
   return runs;
 }
 
-// Where flat k sits on the floor plate: balconies face outward, the flats meet around the lift core.
-// South flats (C, D) are turned half a circle. Returns the flat-local -> floor transform.
+// Where flat k sits on the floor plate: A at the north end, B turned half a circle at the south end, each with its
+// 12 x 10 m main block inside the 14.4 x 23.2 m footprint and its balcony cantilevered past the short facade.
 export function placement(k) {
-  const P = planGrid(LAYOUTS[LAYOUT_OF[k]]), W = P.w, Dm = P.d + P.z0, south = k >= 2, west = k % 2 === 0, c = CORE / 2;
-  return { x: west ? (south ? -c : -c - W) : (south ? c + W : c), z: south ? c + Dm : -c - Dm, rot: south ? Math.PI : 0, W, Dm, P };
+  const P = planGrid(LAYOUTS[LAYOUT_OF[k]]), W = P.w, Dm = P.d + P.z0;
+  return k === 0 ? { x: -W / 2, z: -11.3, rot: 0, W, Dm, P } : { x: W / 2, z: 11.3, rot: Math.PI, W, Dm, P };
 }
 
 export function initTowerExplorer() {
@@ -123,30 +126,31 @@ export function initTowerExplorer() {
   }
   setTimeout(endSplash, 6000);
   const fail = () => { section.classList.add('is-no3d'); section.dataset.mode = 'tower'; endSplash(); };
-  import('./three-parts.js').then(build).catch(e => { console.error(e); fail(); });
+  import('./three-parts.js').then(build).catch(e => { console.error(e); fail(); });   // build awaits the tower model
 
-  function build(THREE) {
+  async function build(THREE) {
     const canvas = $('[data-explorer-canvas]');
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !touch, powerPreference: 'high-performance' }); } catch (e) { return fail(); }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.25 : 1.5));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1 : 1.25));   // crisp enough, far fewer pixels to shade
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .82;
     renderer.shadowMap.enabled = !touch; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     const V3 = THREE.Vector3, kit = makeKit(THREE), Tx = makeTextures(THREE);
     const { box, tiled, cyl, bake } = kit;
 
     const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .05, 4000);
-    scene.fog = new THREE.Fog(0xece6da, 320, 1500);
+    scene.fog = new THREE.Fog(0x3a3f63, 260, 1400);                          // blue-hour haze
     const pmrem = new THREE.PMREMGenerator(renderer);
-    scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), .04).texture; scene.environmentIntensity = .4;
-    scene.add(new THREE.HemisphereLight(0xdfeaff, 0xb9ad94, .5));
-    const sun = new THREE.DirectionalLight(0xfff0d8, 2.4); scene.add(sun, sun.target);
-    sun.castShadow = !touch; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
+    scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), .04).texture; scene.environmentIntensity = .32;
+    scene.add(new THREE.HemisphereLight(0x6a7cc8, 0x3a2f24, .55));
+    const sun = new THREE.DirectionalLight(0xffb873, 2.2);                  // low, warm, golden
+    scene.add(sun, sun.target);
+    sun.castShadow = !touch; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -.0004; sun.shadow.normalBias = .04;
     const aimSun = (y, size) => {
-      sun.position.set(70, y + 120, 50); sun.target.position.set(0, y, 0);
+      sun.position.set(110, y + 55, 70); sun.target.position.set(0, y, 0);
       const c = sun.shadow.camera; c.left = c.bottom = -size; c.right = c.top = size; c.near = 1; c.far = 420; c.updateProjectionMatrix();
     };
-    aimSun(30, 70);
+    aimSun(20, 45);
     const roomLight = new THREE.PointLight(0xffe0b0, 0, 9, 1.6); scene.add(roomLight);   // warm fill inside a flat
 
     // ---- materials
@@ -157,7 +161,6 @@ export function initTowerExplorer() {
     const tiles = Tx.tex(128, 128, (g, w, h) => { g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, w, h); g.fillStyle = '#cfcfcf';
       for (let i = 0; i <= 4; i++) { g.fillRect(i * 32 - 1, 0, 2, h); g.fillRect(0, i * 32 - 1, w, 2); } });
     const facades = [0, 1, 2, 3].map(i => { const map = Tx.facade(i + 11); return std({ map, emissive: 0xffd9a0, emissiveMap: map, emissiveIntensity: .12, roughness: .2, metalness: .35 }); });
-    const hlMat = std({ color: 0x2a4fd6, emissive: 0x1c39bb, emissiveIntensity: .7, roughness: .25, metalness: .3 });
     const stone = std({ color: 0xe9e6df, roughness: .65 }), bronze = std({ color: 0xb8923f, metalness: .85, roughness: .3 });
     const darkGlass = std({ color: 0x1d2a3f, roughness: .05, metalness: .6 }), fin = std({ color: 0xcfc8ba, metalness: .4, roughness: .45 });
     const M = {
@@ -183,68 +186,69 @@ export function initTowerExplorer() {
     // ---- the city around the site
     const city = buildEnvironment(THREE, kit, scene, Tx, M);
 
-    // ---- podium: glass lobby, columns, canopy over the entrance, the lit brand sign
+    // ---- real models (Sketchfab, CC-BY; credited in the footer), Draco-compressed in /models
+    const loader = new THREE.GLTFLoader(); const draco = new THREE.DRACOLoader(); draco.setDecoderPath('/draco/'); loader.setDRACOLoader(draco);
+    const glb = name => loader.loadAsync(`/models/${name}.glb`).then(g => { g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); return g.scene; });
+    const instance = (model, spots, cast = true) => {                         // one InstancedMesh per part of the model
+      model.updateMatrixWorld(true);
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new V3(), s = new V3(), up = new V3(0, 1, 0);
+      model.traverse(o => {
+        if (!o.isMesh || !spots.length) return;
+        const im = new THREE.InstancedMesh(o.geometry, o.material, spots.length);
+        spots.forEach(([x, z, r, sc], i) => im.setMatrixAt(i, m4.compose(p.set(x, 0, z), q.setFromAxisAngle(up, r), s.set(sc, sc, sc)).multiply(o.matrixWorld)));
+        im.castShadow = cast; im.receiveShadow = true; scene.add(im);
+      });
+    };
+    // the neighbourhood: real side buildings on the nearby plots, real trees and palms, the city block as a far skyline
+    glb('side').then(m => instance(m, city.sideSpots, false));                 // only the tower and palms cast shadows
+    glb('tree').then(m => instance(m, city.realTreeSpots, false));
+    glb('palm').then(m => instance(m, city.palmSpots));
+    if (!touch) glb('city').then(m => instance(m, [[0, -700, 0, 1], [-700, 120, 3.1, 1]], false));
+
+    // the brand sign on a low wall at the head of the drive, lit at night
     const logoTex = new THREE.TextureLoader().load('/logo.webp'); logoTex.colorSpace = THREE.SRGBColorSpace;
     const signMat = std({ map: Tx.sign(null), emissive: 0xffffff, emissiveMap: null, emissiveIntensity: .25, roughness: .4 });
     const pod = new THREE.Group(); scene.add(pod);
-    box(36, .4, 36, stone, 0, 0, 0, pod); box(32, BASE - .9, 32, darkGlass, 0, .4, 0, pod); box(36, .5, 36, stone, 0, BASE - .5, 0, pod);
-    for (let k = -3; k <= 3; k++) [[k * 5, 16.2], [k * 5, -16.2], [16.2, k * 5], [-16.2, k * 5]].forEach(([x, z]) => box(.5, BASE - .9, .5, stone, x, .4, z, pod));
-    box(14, .35, 7, stone, 0, 3.6, 19.5, pod); [-6, 6].forEach(x => cyl(.18, .18, 3.6, bronze, x, 0, 22.5, pod, 10)); box(14.1, .1, 7.1, bronze, 0, 3.55, 19.5, pod);
-    bake(pod);
-    const sign = new THREE.Mesh(new THREE.PlaneGeometry(13, 2.4), signMat); sign.position.set(0, 3.95 + 1.25, 18.05); pod.add(sign);
+    box(15, 2.6, 1, stone, 0, 0, 30, pod); box(15.1, .1, 1.1, bronze, 0, 2.6, 30, pod); bake(pod);
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(12.5, 2.2), signMat); sign.position.set(0, 1.35, 30.52); pod.add(sign);
     const img = new Image(); img.src = '/logo.webp';
     Promise.all([img.decode().catch(() => {}), document.fonts?.ready]).then(() => { signMat.map = Tx.sign(img); signMat.emissiveMap = signMat.map; signMat.needsUpdate = true; });
 
-    // ---- the tower: 20 floors (slab + gold edge, lift core, corridors; a facade body with fins and balcony rails)
-    const PL = [0, 1, 2, 3].map(placement);
+    // ---- the tower: the model's 12 storey slices become the floors; hover tints a storey Persian blue
+    const towerModel = await glb('tower');
+    const PL = [0, 1].map(placement);
     const place = (g, k) => { g.position.set(PL[k].x, 0, PL[k].z); g.rotation.y = PL[k].rot; return g; };
-    const pickable = [];
+    const pickable = [], tint = new THREE.Color(0x1c39bb);
+    const slice = (name, y0) => {                                              // a slice re-based so its group sits at y0
+      const node = towerModel.getObjectByName(name), group = new THREE.Group(), body = new THREE.Group();
+      group.add(body); body.add(node); node.position.y -= y0; group.position.y = y0; scene.add(group);
+      return { group, body, node };
+    };
+    const base = towerModel.getObjectByName('base'); if (base) scene.add(base);
     const floors = Array.from({ length: FLOORS }, (_, i) => {
-      const group = new THREE.Group(), y = BASE + i * FH, plate = new THREE.Group(), body = new THREE.Group(), mat = facades[i % 4];
-      group.add(plate, body);
-      box(28, .25, CORE, stone, 0, 0, 0, plate); box(CORE, .25, 24, stone, 0, 0, 0, plate); box(CORE - .4, FH - .25, CORE - .4, stone, 0, .25, 0, plate);
-      PL.forEach((p, k) => {
-        const pg = place(new THREE.Group(), k), bg = place(new THREE.Group(), k); plate.add(pg); body.add(bg);
-        const bal = LAYOUTS[LAYOUT_OF[k]].rooms.find(r => r.id === 'balcony');
-        box(p.W + .4, .25, p.Dm + .4, stone, p.W / 2, 0, p.Dm / 2, pg); box(p.W + .44, .07, p.Dm + .44, bronze, p.W / 2, .12, p.Dm / 2, pg);
-        box(bal.w, .25, bal.d, stone, bal.x + bal.w / 2, 0, bal.z + bal.d / 2, pg); box(bal.w + .04, .07, bal.d + .04, bronze, bal.x + bal.w / 2, .12, bal.z + bal.d / 2, pg);
-        tiled(p.W, FH - .3, p.Dm, mat, p.W / 2, .25, p.Dm / 2, bg, 6, FH - .3);
-        for (let x = .75; x < p.W; x += 1.5) { box(.07, FH - .3, .3, fin, x, .25, -.15, bg); box(.07, FH - .3, .3, fin, x, .25, p.Dm + .15, bg); }
-        for (let z = .75; z < p.Dm; z += 1.5) { box(.3, FH - .3, .07, fin, -.15, .25, z, bg); box(.3, FH - .3, .07, fin, p.W + .15, .25, z, bg); }
-        box(bal.w, 1.05, .03, M.glass, bal.x + bal.w / 2, .25, bal.z + .02, bg); box(bal.w + .05, .05, .07, bronze, bal.x + bal.w / 2, 1.3, bal.z + .02, bg);
-        [bal.x + .02, bal.x + bal.w - .02].forEach(x => { box(.03, 1.05, bal.d, M.glass, x, .25, bal.z + bal.d / 2, bg); box(.07, .05, bal.d, bronze, x, 1.3, bal.z + bal.d / 2, bg); });
-      });
-      bake(plate);
-      const main = bake(body).find(m => m.material === mat);
-      main.userData.floor = i + 1; pickable.push(main);
-      group.position.y = y; scene.add(group);
-      return { group, y, body, main, mat };
+      const { group, body, node } = slice(`floor_${String(i + 1).padStart(2, '0')}`, CUTS[i]);
+      const meshes = []; node.traverse(o => { if (o.isMesh) { o.userData.floor = i + 1; meshes.push(o); pickable.push(o); } });
+      const own = meshes.map(m => m.material), lit = own.map(m => { const c = m.clone(); c.emissive = tint; c.emissiveIntensity = .75; return c; });
+      return { group, y: CUTS[i], body, meshes, tint: on => meshes.forEach((m, k) => m.material = on ? lit[k] : own[k]) };
     });
-    // crown: two set-back tiers, plant on the roof, the logo on all four faces, a mast with a beacon
-    const crown = new THREE.Group(), crownY = BASE + FLOORS * FH;
-    box(30, .35, 30, stone, 0, 0, 0, crown); box(30.3, .1, 30.3, bronze, 0, .3, 0, crown);
-    [[-15, 0, .2, 30], [15, 0, .2, 30], [0, -15, 30, .2], [0, 15, 30, .2]].forEach(([x, z, w, d]) => box(w, 1.1, d, M.glass, x, .35, z, crown));
-    box(14, 4, 14, stone, 0, .35, 0, crown); box(14.2, .12, 14.2, bronze, 0, 4.3, 0, crown); box(8, 3, 8, darkGlass, 0, 4.35, 0, crown); box(8.6, .5, 8.6, stone, 0, 7.35, 0, crown);
-    [[-10, -9], [-7, -9], [9, 9]].forEach(([x, z]) => cyl(1.1, 1.1, 2.4, std({ color: 0xd9dde2, metalness: .6, roughness: .4 }), x, .35, z, crown, 14));
-    [[10, -8], [10, -5], [-9, 8]].forEach(([x, z]) => box(2, 1.2, 1.4, fin, x, .35, z, crown));
-    bake(crown);
+    const { group: crown } = slice('roof', CUTS[FLOORS]), crownY = CUTS[FLOORS];
     const logoMat = std({ map: logoTex, emissive: 0xffffff, emissiveMap: logoTex, emissiveIntensity: .35, roughness: .35, metalness: .2 });
-    [0, 1, 2, 3].forEach(k => { const disc = new THREE.Mesh(new THREE.CircleGeometry(1.75, 40), logoMat), a = k * Math.PI / 2;
-      disc.position.set(Math.sin(a) * 7.06, 2.35, Math.cos(a) * 7.06); disc.rotation.y = a; crown.add(disc); });
-    const mast = new THREE.Mesh(new THREE.CylinderGeometry(.12, .3, 10, 8), bronze); mast.position.y = 12.8; crown.add(mast);
-    const beacon = new THREE.Mesh(new THREE.SphereGeometry(.25, 10, 8), std({ color: 0xff4a3d, emissive: 0xff2a1d, emissiveIntensity: 2 })); beacon.position.y = 17.9; crown.add(beacon);
-    crown.position.y = crownY; scene.add(crown);
-    crown.traverse(o => { if (o.isMesh) o.castShadow = true; });
+    [1, -1].forEach(sz => { const disc = new THREE.Mesh(new THREE.CircleGeometry(1.4, 40), logoMat);   // the logo on both short faces, at the top
+      disc.position.set(0, -1.2, sz * 11.68); disc.rotation.y = sz > 0 ? 0 : Math.PI; crown.add(disc); });
+    const beacon = new THREE.Mesh(new THREE.SphereGeometry(.22, 10, 8), std({ color: 0xff4a3d, emissive: 0xff2a1d, emissiveIntensity: 2 }));
+    beacon.position.y = TOWER_H - crownY + .4; crown.add(beacon);
 
     // ---- the four flats of a floor, built once in full detail
     const detail = new THREE.Group(); detail.visible = false; scene.add(detail);
     let flats = null, xray = false, style = 'warm';
     const labelsEl = $('[data-labels]');
-    function ensureFlats() {
-      if (flats) return;
+    let flatsReady = null;
+    function ensureFlats() {                                                   // builds the empty flats once
+      return flatsReady ??= Promise.resolve().then(() => {
       flats = PL.map((p, k) => buildFlat(LAYOUTS[LAYOUT_OF[k]], place(new THREE.Group(), k), k));
       labelsEl.innerHTML = NAMES.map((n, k) => `<button type="button" class="explorer__flat-label" data-flat="${k}">
         <span class="explorer__flat-name"></span><span class="explorer__flat-meta">${flats[k].L.type} · ${flats[k].L.area}</span></button>`).join('');
+      });
     }
 
     const tiledPlane = (w, d, tile) => { const g = new THREE.PlaneGeometry(w, d), uv = g.attributes.uv;
@@ -262,7 +266,6 @@ export function initTowerExplorer() {
           const c = new THREE.Mesh(new THREE.PlaneGeometry(r.w, r.d), M.ceiling);
           c.rotation.x = Math.PI / 2; c.position.set(r.x + r.w / 2, H, r.z + r.d / 2); group.add(c); f.ceilings.push(c);
         }
-        furnish(THREE, kit, M, r, stage, H);
       });
 
       const KINDS = {
@@ -326,7 +329,7 @@ export function initTowerExplorer() {
       xray = on;
       M.wall.transparent = on; M.wall.opacity = on ? .14 : 1; M.wall.depthWrite = !on; M.wall.needsUpdate = true;
       flats?.forEach(f => { f.structure.visible = on; f.ceilings.forEach(c => c.visible = !on); });
-      $('[data-xray]').setAttribute('aria-pressed', String(on));
+      $('[data-xray]')?.setAttribute('aria-pressed', String(on));
     }
     setStyle('warm');
 
@@ -335,14 +338,15 @@ export function initTowerExplorer() {
     let move = null, angle = .4, lastDrag = -1e9;
     const frameShift = { k: 1 };   // building view on wide screens: tower sits right of centre, clear of the headline
     const narrow = () => camera.aspect < 1;
-    const floorY = n => BASE + (n - 1) * FH;
+    const floorY = n => CUTS[n - 1];
     const towerView = () => {
-      const d = narrow() ? 345 : 190, ty = BASE + FLOORS * FH * .47;
-      return { p: new V3(Math.sin(angle) * d, ty + 30, Math.cos(angle) * d), t: new V3(0, ty + (narrow() ? 0 : 2), 0) };
+      // close and a little below mid-height, looking up: the tower reads tall
+      const d = narrow() ? 150 : 92, ty = TOWER_H * .5;
+      return { p: new V3(Math.sin(angle) * d, ty - 1, Math.cos(angle) * d), t: new V3(0, ty + 1, 0) };
     };
     const floorView = () => {
       // far enough that the whole ~30 m floor fits across the screen, whatever its shape
-      const fy = floorY(chosen), half = Math.atan(Math.tan(35 / 2 * Math.PI / 180) * Math.min(camera.aspect, 1.2)), reach = 20 / Math.tan(half);
+      const fy = floorY(chosen), half = Math.atan(Math.tan(35 / 2 * Math.PI / 180) * Math.min(camera.aspect, 1.2)), reach = 15 / Math.tan(half);
       return { p: new V3(Math.sin(angle) * reach * .62, fy + reach * .78, Math.cos(angle) * reach * .62), t: new V3(0, fy, 0) };
     };
     const forward = () => new V3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), -Math.cos(yaw) * Math.cos(pitch));
@@ -370,23 +374,23 @@ export function initTowerExplorer() {
     function highlight(n) {
       n = clamp(n, 1, FLOORS);
       if (n === floor) return;
-      if (floor) floors[floor - 1].main.material = floors[floor - 1].mat;
-      floor = n; floors[n - 1].main.material = hlMat;
+      if (floor) floors[floor - 1].tint(false);
+      floor = n; floors[n - 1].tint(true);
       ui.num.textContent = n; ui.enter.textContent = `Enter floor ${n}`;
     }
 
-    function enterFloor() {
+    async function enterFloor() {
       if (mode !== 'tower' || !floor) return;
-      ensureFlats(); setMode('moving');
+      setMode('moving'); await ensureFlats();
       const go = () => {
         lock(true); section.classList.add('is-focus');
         chosen = floor;
         const f = floors[chosen - 1];
-        f.main.material = f.mat;
+        f.tint(false);
         flats.forEach((fl, k) => labelsEl.children[k].querySelector('.explorer__flat-name').textContent = `Flat ${chosen}${NAMES[k]}`);
         $('[data-floor-title]').textContent = `Floor ${chosen}`;
-        aimSun(f.y, 26);
-        detail.position.y = f.y + .26; detail.scale.y = .001; detail.visible = true;
+        aimSun(f.y, 20);
+        detail.position.y = f.y + .16; detail.scale.y = .001; detail.visible = true;
         floors.slice(chosen).forEach((u, i) => gsap.to(u.group.position, { y: u.y + 160, duration: D(1.1), delay: D(i * .025), ease: 'power2.in', onComplete: () => u.group.visible = false }));
         gsap.to(crown.position, { y: crownY + 160, duration: D(1), ease: 'power2.in', onComplete: () => crown.visible = false });
         gsap.to(f.body.scale, { y: .001, duration: D(.9), delay: D(.6), ease: 'power2.inOut', onComplete: () => f.body.visible = false });
@@ -410,7 +414,7 @@ export function initTowerExplorer() {
       crown.visible = true; gsap.to(crown.position, { y: crownY, duration: D(1.1), delay: D(.6), ease: 'power3.out' });
       gsap.to(frameShift, { k: 1, duration: D(2.1), ease: 'power2.inOut' });
       flyTo(towerView, 2.1, () => {
-        section.classList.remove('is-focus'); lock(false); setMode('tower'); aimSun(30, 70);
+        section.classList.remove('is-focus'); lock(false); setMode('tower'); aimSun(20, 45);
         const n = chosen; floor = 0; highlight(n); ui.enter.focus();
       });
     }
@@ -437,7 +441,7 @@ export function initTowerExplorer() {
     function enterFlat(k) {
       if (mode !== 'floor') return;
       setMode('moving'); flat = flats[k];
-      $('[data-inside-title]').textContent = `Flat ${chosen}${NAMES[k]} · ${flat.L.type}`;
+      $('[data-inside-title]').textContent = `Floor ${chosen} · Home ${NAMES[k]}`;
       roomsEl.innerHTML = flat.L.rooms.map((r, j) => `<button type="button" class="explorer__room-btn" data-room="${j}">${r.short}</button>`).join('');
       detail.updateMatrixWorld(true);
       const living = flat.L.rooms.findIndex(r => r.id === 'living');
@@ -446,12 +450,51 @@ export function initTowerExplorer() {
       gsap.to(M.ceiling, { opacity: 1, duration: D(.7), delay: D(1.6) });
       gsap.to(roomLight, { intensity: 5, duration: D(1), delay: D(1.4) });
       gsap.to(camera, { fov: narrow() ? 85 : 68, duration: D(2.4), ease: 'power2.inOut' });   // a room needs a wider lens than a tower
+      // the photo fades in as the camera slows for its landing (1.5 s + 0.9 s fade = the 2.4 s flight), so it arrives as the camera settles
+      gsap.delayedCall(D(1.5), () => showRoom(true));
       flyTo(() => ({ p: eye, t: eye.clone().add(forward()) }), 2.4, () => { setMode('flat'); $('[data-exit-flat]').focus(); }, via);
     }
 
-    function leaveFlat() {
+    // ---- the photoreal room view: fades in over the end of the flight and keeps pushing in after the camera stops
+    const roomView = $('[data-room-view]'), photos = [...section.querySelectorAll('[data-photo]')];
+    let photoOn = false;
+    function showRoom(on) {
+      roomView.setAttribute('aria-hidden', String(!on));
+      if (on) {
+        showPhoto('living', true); setTime(+$('[data-tod]').value);
+        roomView.classList.add('is-on'); photoOn = false;
+        gsap.fromTo(roomView, { opacity: 0 }, { opacity: 1, duration: D(.9), ease: 'power2.out', onComplete: () => photoOn = true });   // then stop drawing 3D
+        gsap.fromTo(roomView, { scale: 1.06 }, { scale: 1, duration: D(1.6), ease: 'power3.out' });
+      } else {
+        photoOn = false;
+        return new Promise(r => gsap.to(roomView, { opacity: 0, scale: 1.03, duration: D(.6), ease: 'power2.in', onComplete: () => { roomView.classList.remove('is-on'); r(); } }));
+      }
+    }
+    function showPhoto(id, instant) {
+      photos.forEach(p => p.classList.toggle('is-shown', p.dataset.photo === id));
+      if (!instant) photos.find(p => p.dataset.photo === id)?.animate([{ transform: 'scale(1.05)' }, { transform: 'none' }], { duration: D(1.2) * 1000, easing: 'cubic-bezier(.19,1,.22,1)' });
+      section.querySelectorAll('[data-go-photo]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.goPhoto === id)));
+    }
+    // time of day: cool light in the morning, golden at dusk, night falls after 7 pm (illustrative)
+    const NOTES = [[9.5, 'Morning sun from the east fills the living room.'], [16, 'Bright, even daylight through the full-height glass.'],
+      [19, 'Golden hour over the Bhuj skyline.'], [24, 'Lamps on, the city lit up beyond the balcony.']];
+    function setTime(min) {
+      const h = min / 60, band = (c, w) => clamp(1 - Math.abs(h - c) / w);
+      const cool = band(7, 2.5), warm = band(18, 2), night = clamp((h - 19) / 2.5);
+      roomView.querySelector('[data-light="cool"]').style.opacity = cool * .4;
+      roomView.querySelector('[data-light="warm"]').style.opacity = warm * .6;
+      roomView.querySelector('[data-light="night"]').style.opacity = night * .62;
+      photos.forEach(p => p.style.filter = `brightness(${1 - night * .35 + cool * .04}) saturate(${1 + warm * .15 - night * .2})`);
+      const hh = Math.floor(h), mm = String(Math.round(min % 60)).padStart(2, '0');
+      $('[data-time]').textContent = `${((hh + 11) % 12) + 1}:${mm} ${hh < 12 ? 'am' : 'pm'}`;
+      $('[data-time-note]').textContent = NOTES.find(([upto]) => h < upto)[1];
+    }
+    $('[data-tod]').addEventListener('input', e => setTime(+e.target.value));
+    section.querySelectorAll('[data-go-photo]').forEach(b => b.addEventListener('click', () => showPhoto(b.dataset.goPhoto)));
+
+    async function leaveFlat() {
       if (mode !== 'flat') return;
-      setMode('moving');
+      setMode('moving'); await showRoom(false);
       gsap.to(M.ceiling, { opacity: 0, duration: D(.5) });
       gsap.to(roomLight, { intensity: 0, duration: D(.6) });
       gsap.to(camera, { fov: 35, duration: D(2.2), ease: 'power2.inOut' });
@@ -465,7 +508,6 @@ export function initTowerExplorer() {
     $('[data-exit-flat]').addEventListener('click', leaveFlat);
     labelsEl.addEventListener('click', e => { const b = e.target.closest('[data-flat]'); if (b) enterFlat(+b.dataset.flat); });
     section.querySelectorAll('[data-style]').forEach(b => b.addEventListener('click', () => setStyle(b.dataset.style)));
-    $('[data-xray]').addEventListener('click', () => setXray(!xray));
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') { if (mode === 'flat') leaveFlat(); else if (mode === 'floor') leaveFloor(); return; }
       if (mode !== 'flat' || (e.target.closest?.('button') && (e.key === 'Enter' || e.key === ' '))) return;
@@ -506,7 +548,7 @@ export function initTowerExplorer() {
       if (mode === 'tower') {
         const h = hit(e, pickable); if (!h) return;
         const n = h.object.userData.floor;
-        if (e.pointerType === 'mouse' || n === floor) { highlight(n); enterFloor(); } else highlight(n);   // touch: first tap picks, second enters
+        highlight(n); enterFloor();                                            // a tap or click goes straight in
       } else if (mode === 'floor') {
         const h = hit(e, flatFloors()); if (h) enterFlat(h.object.userData.flat);
       } else if (mode === 'flat') {
@@ -526,6 +568,7 @@ export function initTowerExplorer() {
     function frame(now) {
       requestAnimationFrame(frame);
       const dt = Math.min(.05, (now - last) / 1000); last = now;
+      if (photoOn) return;                                                     // the room photo covers the screen: no 3D to draw
       if (!visible && mode === 'tower') return;
       if ((mode === 'tower' || mode === 'loading') && !still && now - lastDrag > 3000) angle += dt * .06;
       if (!still) city.update(dt);
@@ -538,7 +581,7 @@ export function initTowerExplorer() {
       // near plane follows the view: 5 cm inside a flat, up to 1 m over the city, so distant surfaces keep depth precision
       camera.near = clamp(rig.p.distanceTo(rig.t) * .006, .05, 1);
       const w = canvas.clientWidth, h = canvas.clientHeight;
-      if (!narrow() && w) camera.setViewOffset(w, h, -w * (camera.aspect > 1.3 ? .15 : .1) * frameShift.k, 0, w, h); else camera.clearViewOffset();   // both refresh the projection (fov tweens too)
+      if (!narrow() && w) camera.setViewOffset(w, h, -w * (camera.aspect > 1.3 ? .19 : .12) * frameShift.k, 0, w, h); else camera.clearViewOffset();   // both refresh the projection (fov tweens too)
       if (mode === 'floor') {
         flats.forEach((f, k) => { tmp.copy(f.centre); f.group.localToWorld(tmp).project(camera);
           labelsEl.children[k].style.transform = `translate(${(tmp.x + 1) / 2 * w}px, ${(1 - tmp.y) / 2 * h}px) translate(-50%, -50%)`; });
@@ -562,11 +605,12 @@ export function initTowerExplorer() {
       floors.forEach((f, i) => gsap.to(f.group.position, { y: f.y, duration: D(.9), delay: D(.2 + i * each), ease: 'power3.out', onStart: () => f.group.visible = true }));
       gsap.to(crown.position, { y: crownY, duration: D(.9), delay: D(.2 + FLOORS * each), ease: 'power3.out', onStart: () => crown.visible = true });
       gsap.delayedCall(D(settle), () => {
-        setMode('tower'); highlight(10);
-        // build the furnished flats while the visitor looks at the tower, so the first "enter floor" doesn't stall
-        (window.requestIdleCallback ?? (cb => setTimeout(cb, 300)))(() => { ensureFlats(); detail.visible = true; detail.scale.y = .001; renderer.compile(scene, camera); detail.visible = false; }, { timeout: 2000 });
+        setMode('tower'); highlight(8);
+        // build the flats while the visitor looks at the tower, so the first "enter floor" doesn't stall
+        (window.requestIdleCallback ?? (cb => setTimeout(cb, 300)))(() => ensureFlats().then(() => { detail.visible = true; detail.scale.y = .001; renderer.compile(scene, camera); detail.visible = false; }), { timeout: 2000 });
       });
     };
+    if (new URLSearchParams(location.search).has('debug')) window.__nexus3d = { renderer, scene, camera };   // ?debug: inspect draw cost
     section.classList.add('is-3d');
     requestAnimationFrame(frame);
     if (splashOut) reveal(); else endSplash();

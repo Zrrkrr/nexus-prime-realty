@@ -3,6 +3,11 @@
 import { Image } from 'astro:assets';
 
 import fallback from '../assets/projects/pantheon-2.webp';
+const ROOMS = [
+  { id: 'living', name: 'Living room' },
+  { id: 'kitchen', name: 'Kitchen & dining' },
+  { id: 'master', name: 'Master bedroom' },
+];
 ---
 
 <script is:inline>document.documentElement.classList.add('is-splash');</script>
@@ -32,11 +37,11 @@ import fallback from '../assets/projects/pantheon-2.webp';
     <div class="explorer__card" data-ui="tower">
       <div class="explorer__floor">
         <button type="button" class="explorer__step" data-floor-step="-1" aria-label="Floor down">&darr;</button>
-        <p><span>Floor</span> <span class="explorer__floor-num" data-floor-num aria-live="polite">10</span></p>
+        <p><span>Floor</span> <span class="explorer__floor-num" data-floor-num aria-live="polite">8</span></p>
         <button type="button" class="explorer__step" data-floor-step="1" aria-label="Floor up">&uarr;</button>
       </div>
-      <p class="explorer__avail">4 homes · 2 BHK and 2 BHK + Study</p>
-      <button type="button" class="btn btn--primary" data-enter-floor>Enter floor 10</button>
+      <p class="explorer__avail">2 homes per floor · 2 BHK + Study</p>
+      <button type="button" class="btn btn--primary" data-enter-floor>Enter floor 8</button>
       <p class="explorer__tip">Hover or tap a floor · drag to turn</p>
     </div>
 
@@ -48,23 +53,32 @@ import fallback from '../assets/projects/pantheon-2.webp';
     <div class="explorer__labels" data-ui="floor" data-labels role="group" aria-label="Homes on this floor"></div>
     <p class="explorer__tip explorer__tip--bottom" data-ui="floor">Tap a home to step inside · drag to turn · Esc to go back</p>
 
-    <!-- inside a flat -->
-    <div class="explorer__bar" data-ui="flat">
-      <p class="explorer__title" data-inside-title></p>
-      <button type="button" class="btn btn--primary" data-exit-flat>Back to floor</button>
+    <!-- inside a flat: a photoreal room (artist's impression) with a time-of-day slider. The 3D flight lands in the
+         room, then the photo fades in with a slow push-in; the light layers recolour it from morning to night. -->
+    <div class="explorer__room" data-room-view aria-hidden="true">
+      {ROOMS.map((r, i) => (
+        <div class={`explorer__photo${i === 0 ? ' is-shown' : ''}`} data-photo={r.id}>
+          <img src={`/rooms/${r.id}-1376.webp`} srcset={`/rooms/${r.id}-960.webp 960w, /rooms/${r.id}-1376.webp 1376w`} sizes="100vw"
+               alt={`Artist's impression: the ${r.name.toLowerCase()}`} loading="lazy" decoding="async" />
+        </div>
+      ))}
+      <div class="explorer__light explorer__light--cool" data-light="cool"></div>
+      <div class="explorer__light explorer__light--warm" data-light="warm"></div>
+      <div class="explorer__light explorer__light--night" data-light="night"></div>
     </div>
-    <div class="explorer__tools" data-ui="flat">
-      <div class="explorer__styles" role="group" aria-label="Interior style">
-        <button type="button" data-style="warm" aria-pressed="true">Warm</button>
-        <button type="button" data-style="nordic" aria-pressed="false">Nordic</button>
-        <button type="button" data-style="dark" aria-pressed="false">Dark</button>
+    <div class="explorer__home" data-ui="flat">
+      <button type="button" class="explorer__back" data-exit-flat>&larr; Back to floor</button>
+      <h2 class="explorer__home-title" data-inside-title></h2>
+      <p class="explorer__home-meta">2 BHK + Study · approx. 1,290 sq ft</p>
+      <p class="explorer__label">Your day, before you buy</p>
+      <p class="explorer__time" data-time aria-live="polite">2:00 pm</p>
+      <input class="explorer__slider" type="range" min="360" max="1380" step="5" value="840" data-tod aria-label="Time of day" />
+      <p class="explorer__time-note" data-time-note></p>
+      <div class="explorer__photos" role="group" aria-label="Rooms">
+        {ROOMS.map((r, i) => <button type="button" class="explorer__room-btn" data-go-photo={r.id} aria-pressed={i === 0 ? 'true' : 'false'}>{r.name}</button>)}
       </div>
-      <button type="button" class="explorer__xray" data-xray aria-pressed="false">How it's built</button>
+      <a class="btn btn--primary explorer__book" href="/#enquire" data-book>Book a visit</a>
     </div>
-    <div class="explorer__bottom" data-ui="flat">
-      <p class="explorer__room-name" data-room-name aria-live="polite"></p>
-      <div class="explorer__rooms" data-rooms role="group" aria-label="Go to room"></div>
-      <p class="explorer__tip">Drag to look around · tap the floor to walk · Esc to go back</p>
-    </div>
+    <div hidden><p data-room-name></p><div data-rooms></div></div>
   </div>
 </section>

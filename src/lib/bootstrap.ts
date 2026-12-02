@@ -73,8 +73,21 @@ function canRunShaders(): boolean {
 
 function scheduleFooterShaders() {
   if (!canRunShaders()) return;
-  const idle = window.requestIdleCallback ?? ((cb: IdleRequestCallback) => setTimeout(cb, 1));
-  idle(() => void loadFooterShaders());
+  // Load the (large) footer shader code only when the footer is about to come into view, so it never
+  // competes with the 3D tower on the first screen.
+  // (the footer itself is fixed behind the page, so it always counts as "visible": watch the last section instead)
+  const footer = document.querySelector('#enquire') ?? document.querySelector('[data-footer]');
+  if (!footer) return;
+  const io = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        io.disconnect();
+        void loadFooterShaders();
+      }
+    },
+    { rootMargin: '600px 0px' },
+  );
+  io.observe(footer);
 }
 
 function onPageLoad() {

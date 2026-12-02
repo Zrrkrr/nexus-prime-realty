@@ -62,11 +62,12 @@ let videoTexNode: ReturnType<typeof texture> | null = null;
 let wordmarkTexNode: ReturnType<typeof texture> | null = null;
 
 const gradientFn = Fn(([sampleUV]: [Vec2Node]) => {
-  const cDeep = color(0x0d1a4a);
+  // dark theme: navy ground rising through Persian blue into the logo's gold, fading back to the page navy
+  const cDeep = color(0x05091c);
   const cOrange = color(0x1c39bb);
-  const cCoral = color(0x6a7fd6);
-  const cPeach = color(0xbcc6ee);
-  const cParchment = color(0xf6f4ef);
+  const cCoral = color(0xb8923f);
+  const cPeach = color(0x3a2f1c);
+  const cParchment = color(0x0a1130);
 
   const safeProgress = clamp(uProgress, float(0.001), float(1.0));
   const ripple = sin(sampleUV.x.mul(6.0).add(time.mul(0.3))).mul(0.03);

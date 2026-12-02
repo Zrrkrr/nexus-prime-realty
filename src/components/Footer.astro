@@ -1,6 +1,7 @@
 ---
 import FooterShadows from '@components/FooterShadows.astro';
 import { footerLinkGroups, contact } from '@data/site';
+import { modelCredits } from '@data/credits';
 ---
 
 <footer class="site-footer" data-footer>
@@ -41,5 +42,17 @@ import { footerLinkGroups, contact } from '@data/site';
         }
       </div>
     </div>
+    <p class="site-footer__credits">
+      3D models (adapted: scaled, sliced and compressed), licensed
+      <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>:
+      {modelCredits.map((m, i) => (
+        <span>{i > 0 && ' · '}<a href={m.url} target="_blank" rel="noopener noreferrer">{m.title}</a> by {m.author}</span>
+      ))}
+    </p>
   </div>
 </footer>
+<style>
+  .site-footer__credits { position: relative; z-index: 1; margin: 1.5rem auto 1rem; max-width: 60rem; padding: 0 1.5rem; text-align: center;
+    font-size: 0.6875rem; line-height: 1.6; color: color-mix(in srgb, currentColor 65%, transparent); }
+  .site-footer__credits a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+</style>

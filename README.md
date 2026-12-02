@@ -1,10 +1,46 @@
+<div align="center">
+
+<img src="public/logo.webp" alt="Nexus Prime Realty" width="120" />
+
 # Nexus Prime Realty
 
-The website for **Nexus Prime Realty**, a builder of homes, commercial buildings and interiors in Kutch, Gujarat (Bhuj and Mundra).
+**Homes designed, finished and ready to move in. Kutch, Gujarat.**
 
-Live at **[nexusprimerealty.com](https://nexusprimerealty.com)**.
+[nexusprimerealty.com](https://nexusprimerealty.com)
 
-The front page is an interactive 3D experience. A logo splash fades into a 20-floor tower that assembles itself in a small living city. Visitors pick a floor, the floors above lift away to reveal four furnished flats, and a tap on a flat flies the camera inside at eye level. Every change of view is one continuous camera move with no cuts. Below the 3D hero sit the regular sections: how we work, projects, interiors, locations and the enquiry form.
+![Astro 6](https://img.shields.io/badge/Astro-6-1c39bb?logo=astro&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-r183-1c39bb?logo=threedotjs&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-3-b8923f?logo=greensock&logoColor=white)
+![Node](https://img.shields.io/badge/node-%E2%89%A522.12-b8923f?logo=nodedotjs&logoColor=white)
+![Deploy](https://img.shields.io/badge/deploy-GitHub%20Actions%20%E2%86%92%20Hostinger-1c39bb)
+
+</div>
+
+---
+
+The website for a builder of homes, commercial buildings and interiors in Bhuj and Mundra. The front page doesn't show a brochure. It gives visitors a building to explore.
+
+## The front page
+
+A logo splash fades into a 12-storey tower at blue hour. The tower assembles itself floor by floor in a small living city with traffic, palms and a lit skyline. From there it's one continuous camera move, with no cuts and no page loads:
+
+```mermaid
+flowchart LR
+    A([Logo splash]) --> B[Tower assembles<br/>in the city]
+    B -->|pick a floor| C[Floors above lift away<br/>two homes revealed]
+    C -->|tap a home| D[Camera flies inside]
+    D -->|as it lands| E[Room photo fades in<br/>time-of-day slider]
+    E -->|Back / Esc| C
+    C -->|Back / Esc| B
+```
+
+| | |
+| --- | --- |
+| **The tower** | A real architectural model, sliced into storeys so each floor can be hovered, tinted Persian blue and lifted away |
+| **The city** | Roads with moving traffic, instanced trees and palms, neighbouring buildings and a distant skyline |
+| **Inside a home** | The 3D flight lands in the empty flat and hands over to a room photo, timed so the fade finishes as the camera lands |
+| **Time of day** | A slider takes the room from morning light through golden hour to night, with a short line for each part of the day |
+| **Then** | How we work, projects, interiors, locations and a WhatsApp enquiry form |
 
 ---
 
@@ -41,26 +77,24 @@ aurea-redesign (source)  ──push──▶  GitHub Action builds  ──▶  m
 
 ## The 3D front page
 
-All of it is plain Three.js generated in code. No model files are loaded, so there is nothing to export from Blender and nothing to keep in sync.
+The tower, side buildings, trees, palms and far skyline are Sketchfab models (CC BY 4.0, credited in the footer from [`src/data/credits.ts`](src/data/credits.ts)), Draco-compressed in `public/models/` and decoded with `public/draco/`. The tower model is sliced into storeys at the heights in `CUTS`. Roads, traffic and the flat shells are still generated in code. The in-flat room photos are in `public/rooms/`.
 
 | File | Responsibility |
 | --- | --- |
 | [`src/components/Explorer.astro`](src/components/Explorer.astro) | Markup: splash, brand panel, floor card, floor and flat controls, no-WebGL fallback photo |
 | [`src/lib/tower-explorer.js`](src/lib/tower-explorer.js) | Scene setup, flat layouts, camera flights, modes (tower → floor → flat), input, render loop |
-| [`src/lib/tower-models.js`](src/lib/tower-models.js) | The models: shape helpers, canvas textures, the city (roads, traffic, trees, lamps, blocks), and the furniture for every room |
+| [`src/lib/tower-models.js`](src/lib/tower-models.js) | The models: shape helpers, canvas textures, and the city (roads, traffic, trees, lamps, blocks) |
 | [`src/lib/three-parts.js`](src/lib/three-parts.js) | The only Three.js imports used, so the bundle leaves the rest out |
 | [`src/styles/sections/explorer.css`](src/styles/sections/explorer.css) | Splash, brand panel and all overlay UI |
 
-**Flow.** The splash holds for at least 1.8 s, and until the 3D is ready, then fades out while the floors drop into place. In the building view, hovering or tapping highlights a floor, and clicking it (a second tap on touch) enters the floor. **Back** and **Esc** reverse each step.
+**Flow.** The splash holds for at least 1.8 s, and until the 3D is ready, then fades out while the floors drop into place. In the building view, hovering or tapping highlights a floor, and clicking or tapping it enters the floor. **Back** and **Esc** reverse each step.
 
-**Changing the flats.** Room layouts are data in `LAYOUTS` at the top of `tower-explorer.js`. Each room is a rectangle in metres, and walls, doors, windows and balcony rails are generated from that grid. The `big` and `small` layouts are shared by the four flats on every floor (`LAYOUT_OF`). The standing spot and viewing direction for each room's button are in `VIEW`.
-
-**Changing the furniture.** Each room type has its own block in `furnish()` in `tower-models.js`. Shapes come from a small kit (`box`, `rbox` for rounded boxes, `cyl`, `sph`, `tor`, `grp`). Colours come from the shared materials, so the **Warm / Nordic / Dark** switcher restyles everything at once. The palettes are in `STYLES`.
+**Changing the flats.** Room layouts are data in `LAYOUTS` at the top of `tower-explorer.js`. Each room is a rectangle in metres, and walls, doors, windows and balcony rails are generated from that grid. Both homes on a floor use the `big` layout (`LAYOUT_OF`). The standing spot and viewing direction for each room's button are in `VIEW`.
 
 **Performance.**
 - Static meshes are merged into one mesh per material ("bake"), so the whole city, each tower floor and each flat cost a few draw calls.
 - Trees, lamps and cars are instanced.
-- The furnished flats are built in the background while the visitor looks at the tower.
+- The flats are built in the background while the visitor looks at the tower.
 - Touch devices get no shadows and a lower pixel ratio.
 - Rendering pauses while the hero is scrolled out of view.
 

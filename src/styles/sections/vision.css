@@ -143,7 +143,7 @@
 .vision__caption--number {
   flex-shrink: 0;
   font-size: 0.875rem;
-  color: var(--color-accent);
+  color: var(--color-gold-light);
   font-variant-numeric: tabular-nums;
 }
 
